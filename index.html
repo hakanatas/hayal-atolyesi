@@ -1,0 +1,1132 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Ortaokul görsel sanatlar dersi için etkileşimli atölye: ebru, renk karışımı, sanat akımları, denge, çini, perspektif ve yaratıcı görevler.">
+<style>body{margin:0}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<title>Hayal Atölyesi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Lexend:wght@400;500;600&display=swap">
+<style>
+/* Yerleşim: atölye panosu. Üstte yapışkan pano çubuğu; her oda = solda büyük tuval (sahne), sağda alet çantası + bilgi kartı. */
+:root{
+  --bg:#EDF0F6; --surface:#FFFFFF; --surface-2:#E2E7F1; --ink:#111934; --muted:#535E79; --line:#C9D1E2;
+  --cobalt:#1F4BB0; --turq:#0A8A84; --coral:#CF3E28; --saffron:#C98A0C;
+  --ok:#1D7F47; --bad:#B8352A; --on-accent:#FFFFFF; --shadow:0 1px 2px rgba(17,25,52,.06),0 8px 24px rgba(17,25,52,.07);
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --body:"Lexend","Segoe UI",system-ui,sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D1222; --surface:#151C30; --surface-2:#1E2741; --ink:#E8ECF6; --muted:#9BA6C1; --line:#2B3655;
+  --cobalt:#7EA2FF; --turq:#3CCFC4; --coral:#FF7C61; --saffron:#F2BE4B;
+  --ok:#4CD38A; --bad:#FF7C6B; --on-accent:#0D1222; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0D1222; --surface:#151C30; --surface-2:#1E2741; --ink:#E8ECF6; --muted:#9BA6C1; --line:#2B3655;
+  --cobalt:#7EA2FF; --turq:#3CCFC4; --coral:#FF7C61; --saffron:#F2BE4B;
+  --ok:#4CD38A; --bad:#FF7C6B; --on-accent:#0D1222; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25); color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{background:var(--bg);color:var(--ink)}
+body{font-family:var(--body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px;border-radius:8px}
+
+/* Pano çubuğu */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:14px;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:none;cursor:pointer;background:none;border:0;padding:0}
+.brand-mark{width:34px;height:34px;border-radius:50%;background:conic-gradient(from 20deg,var(--coral),var(--saffron),var(--turq),var(--cobalt),var(--coral));position:relative}
+.brand-mark::after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--surface)}
+.brand b{font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.01em}
+.nav{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav-in{display:flex;gap:4px;width:max-content}
+.nav button{border:0;background:none;padding:7px 11px;border-radius:999px;font-size:13.5px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.nav button:hover{background:var(--surface-2);color:var(--ink)}
+.nav button[aria-current="page"]{background:var(--ink);color:var(--bg)}
+.xp{flex:none;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 5px;background:var(--bg);cursor:pointer}
+.xp-lv{font-family:var(--display);font-weight:700;font-size:12px;background:var(--saffron);color:#1a1405;border-radius:999px;padding:2px 9px}
+.xp-n{font-variant-numeric:tabular-nums;font-size:13px;font-weight:600}
+
+.wrap{max-width:1240px;margin:0 auto;padding-block:24px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* Ortak */
+.eyebrow{font-size:11.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:600}
+.room-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}
+.room-head h2{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.02em}
+.room-head p{color:var(--muted);max-width:62ch;margin-top:6px}
+.room{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.room>*{min-width:0}
+@media (max-width:960px){.room{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:14px}
+.side{display:flex;flex-direction:column;gap:14px}
+.panel h3{font-size:18px;font-weight:700}
+.panel .sub{font-size:13px;color:var(--muted)}
+.stage-wrap{position:relative;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);background:#fff}
+canvas.stage{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--surface);padding:8px 13px;border-radius:10px;cursor:pointer;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:6px;transition:transform .08s,background .15s}
+.btn:hover{background:var(--surface-2)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.primary:hover{opacity:.9}
+.btn.accent{background:var(--coral);border-color:var(--coral);color:var(--on-accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.seg{display:flex;flex-wrap:wrap;background:var(--surface-2);border-radius:11px;padding:3px;gap:2px}
+.seg button{flex:1;border:0;background:none;padding:7px 8px;border-radius:8px;cursor:pointer;font-size:13.5px;color:var(--muted);white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:600}
+.swatches{display:flex;flex-wrap:wrap;gap:7px}
+.sw{width:32px;height:32px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ink);transform:scale(1.08)}
+label.field{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+label.field span{display:flex;justify-content:space-between}
+label.field output{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:600}
+input[type=range]{width:100%;accent-color:var(--cobalt)}
+.facts{display:flex;flex-direction:column;gap:9px;font-size:13.5px;margin:0;padding:0;list-style:none}
+.facts li{position:relative;padding-left:20px}
+.facts li::before{content:"";position:absolute;left:4px;top:8px;width:8px;height:8px;border-radius:50%;background:var(--turq)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--surface-2);color:var(--ink);font-weight:500}
+.chip.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.kbd{font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--muted)}
+
+/* Ana sayfa */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center;margin-bottom:34px}
+@media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(44px,7vw,84px);font-weight:800;letter-spacing:-.035em;line-height:.95}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--coral),var(--saffron) 45%,var(--turq) 75%,var(--cobalt));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:17px;color:var(--muted);max-width:46ch;margin-top:16px}
+.hero .row{margin-top:22px}
+.hero-canvas{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);position:relative}
+.hero-canvas canvas{display:block;width:100%;height:auto;cursor:pointer;touch-action:manipulation}
+.hero-canvas figcaption{position:absolute;left:12px;bottom:10px;font-size:12px;background:rgba(20,20,30,.6);color:#fff;padding:3px 10px;border-radius:999px}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.room-card{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:0;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.room-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.room-card .art{height:96px;position:relative}
+.room-card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.room-card h3{font-size:20px;font-weight:700}
+.room-card p{font-size:13.5px;color:var(--muted)}
+.room-card .kz{margin-top:auto;padding-top:8px;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.section-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}
+.section-title h2{font-size:24px;font-weight:700}
+
+/* Renk Simyası */
+.lab{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.pots{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.pot{border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px;font-size:12.5px;color:var(--muted)}
+.pot .blob{width:58px;height:58px;border-radius:46% 54% 50% 50%/55% 50% 50% 45%;box-shadow:inset -6px -8px 0 rgba(0,0,0,.14),inset 6px 6px 0 rgba(255,255,255,.25),0 0 0 1px var(--line);transition:transform .12s}
+.pot:hover .blob{transform:translateY(-3px) rotate(-4deg)}
+.pot:active .blob{transform:scale(.94)}
+.pot .cnt{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink)}
+.bowl-area{display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;padding-top:20px}
+.bowl{width:min(240px,70vw);aspect-ratio:1;border-radius:50%;background:var(--surface-2);box-shadow:inset 0 10px 24px rgba(0,0,0,.18),0 0 0 10px var(--surface-2),0 0 0 11px var(--line);position:relative;overflow:hidden;max-width:100%}
+.bowl .paint{position:absolute;inset:14px;border-radius:50%;transition:background .7s,transform .7s;background:transparent}
+.bowl .swirl{position:absolute;inset:14px;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,255,255,.35),transparent 30%,rgba(0,0,0,.12) 55%,transparent 80%,rgba(255,255,255,.35));opacity:0;mix-blend-mode:soft-light}
+.bowl.mixing .swirl{animation:swirl .9s ease-out}
+@keyframes swirl{0%{opacity:.9;transform:rotate(0)}100%{opacity:0;transform:rotate(320deg)}}
+.falling{position:absolute;width:18px;height:22px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;top:-6px;left:50%;margin-left:-9px;animation:fall .5s cubic-bezier(.5,0,1,1) forwards;z-index:3;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+@keyframes fall{to{transform:translateY(150px) scale(.6);opacity:.2}}
+.mix-name{font-family:var(--display);font-size:24px;font-weight:700;text-align:center;min-height:1.2em}
+.mix-meta{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.wheel-wrap{display:flex;justify-content:center}
+.wheel-wrap svg{width:100%;max-width:300px;height:auto}
+.target{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center}
+.target .tsw{width:72px;height:72px;border-radius:14px;box-shadow:0 0 0 1px var(--line)}
+.meter{height:10px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--coral),var(--saffron),var(--ok));transition:width .4s}
+
+/* Dedektif / müze */
+.frame{padding:clamp(10px,2.2vw,22px);background:linear-gradient(135deg,#7a5a1e,#d4ad55 30%,#8b6a24 55%,#e2c06c 80%,#7a5a1e);border-radius:6px;box-shadow:var(--shadow)}
+.frame-in{background:#1a1a1a;padding:clamp(4px,1vw,10px)}
+.frame canvas{display:block;width:100%;height:auto}
+.plaque{margin:14px auto 0;max-width:420px;background:var(--surface);border:1px solid var(--line);padding:10px 16px;text-align:center;border-radius:4px;font-size:13px;color:var(--muted)}
+.plaque b{display:block;font-family:var(--display);font-size:17px;color:var(--ink)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:480px){.opts{grid-template-columns:1fr}}
+.opt{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 12px;cursor:pointer;text-align:left;font-weight:500;font-size:14px;line-height:1.3}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--surface))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--surface))}
+.opt:disabled{cursor:default}
+.reveal{border-top:1px dashed var(--line);padding-top:14px;display:flex;flex-direction:column;gap:8px}
+.reveal h3{font-size:22px}
+.score{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.score div{background:var(--surface-2);border-radius:10px;padding:8px 4px}
+.score b{display:block;font-family:var(--display);font-size:24px;font-variant-numeric:tabular-nums}
+.score span{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.quiz{max-width:760px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,32px);display:flex;flex-direction:column;gap:16px}
+.quiz .q{font-family:var(--display);font-size:clamp(22px,3vw,28px);font-weight:700;letter-spacing:-.01em}
+.timer{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.timer i{display:block;height:100%;background:var(--turq);width:100%}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.museum-night{background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--cobalt) 22%,transparent),transparent 70%)}
+
+/* Denge */
+.beam-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-top:12px;overflow:hidden}
+.beam-wrap canvas{display:block;width:100%;height:auto}
+.tasks{display:flex;flex-direction:column;gap:8px;list-style:none;margin:0;padding:0}
+.tasks li{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:10px 12px;border-radius:10px;background:var(--surface-2);font-size:13.5px}
+.tasks li b{display:block;font-size:14px}
+.tasks li small{color:var(--muted);font-size:12.5px}
+
+/* Çini */
+.cini-stage{aspect-ratio:1;max-width:680px;margin:0 auto;border-radius:20px}
+.cini-stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.cini-stage canvas.ov{pointer-events:none}
+
+/* Zar */
+.reels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.reels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.reel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;min-height:150px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.reel .lab-t{font-size:11.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:600}
+.reel .val{font-family:var(--display);font-size:clamp(18px,2.2vw,23px);font-weight:700;line-height:1.15;flex:1;display:flex;align-items:center}
+.reel.spinning .val{filter:blur(1.2px);opacity:.75}
+.reel .lock{position:absolute;top:10px;right:10px;font-size:12px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:2px 9px;cursor:pointer}
+.reel .lock[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.reel:nth-child(1){border-top:5px solid var(--coral)}
+.reel:nth-child(2){border-top:5px solid var(--saffron)}
+.reel:nth-child(3){border-top:5px solid var(--turq)}
+.reel:nth-child(4){border-top:5px solid var(--cobalt)}
+.challenge{font-size:17px;background:var(--surface-2);border-radius:14px;padding:16px 18px;line-height:1.5}
+.clock{font-family:var(--display);font-size:clamp(48px,9vw,88px);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em;text-align:center;line-height:1}
+
+/* Pasaport */
+.pass{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:860px){.pass{grid-template-columns:minmax(0,1fr)}}
+.id-card{background:linear-gradient(160deg,var(--cobalt),color-mix(in srgb,var(--cobalt) 55%,#000));color:#fff;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.id-card .lv{font-family:var(--display);font-size:34px;font-weight:800;letter-spacing:-.02em}
+.id-card .bar{height:10px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
+.id-card .bar i{display:block;height:100%;background:var(--saffron)}
+.id-card small{opacity:.8}
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px}
+.stamp{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:10px 4px;font-size:12.5px}
+.stamp .ring{width:86px;height:86px;border-radius:50%;border:3px double var(--coral);display:grid;place-items:center;color:var(--coral);font-family:var(--display);font-weight:800;font-size:26px;position:relative}
+.stamp .ring::after{content:"";position:absolute;inset:6px;border-radius:50%;border:1.5px dashed currentColor;opacity:.6}
+.stamp b{font-size:13.5px}
+.stamp small{color:var(--muted);line-height:1.35}
+.stamp.locked .ring{border-color:var(--line);color:var(--line);transform:none!important}
+.stamp.locked b{color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.gallery figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gallery img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.gallery figcaption{font-size:12px;padding:6px 10px;color:var(--muted);display:flex;justify-content:space-between}
+.empty{border:1.5px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--muted);font-size:14px}
+
+/* Bildirim + konfeti */
+.toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:min(440px,calc(100% - 32px))}
+.toast{background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;box-shadow:var(--shadow);animation:tin .3s ease-out;display:flex;gap:10px;align-items:center}
+.toast b{color:var(--saffron)}
+@keyframes tin{from{transform:translateY(12px);opacity:0}}
+.confetti{position:fixed;top:-12px;width:9px;height:14px;z-index:60;pointer-events:none;animation:cf 1.6s ease-in forwards}
+@keyframes cf{to{transform:translateY(105vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.confetti{display:none}}
+</style>
+
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <button class="brand" data-go="home" aria-label="Ana sayfa"><span class="brand-mark"></span><b>Hayal Atölyesi</b></button>
+    <nav class="nav" aria-label="Odalar"><div class="nav-in" id="nav"></div></nav>
+    <button class="xp" data-go="pasaport" title="Sanatçı Pasaportu"><span class="xp-lv" id="xpLv">Çırak</span><span class="xp-n" id="xpN">0 puan</span></button>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ANA SAYFA -->
+<section data-view="home">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Ortaokul Görsel Sanatlar · 5–8. sınıf</div>
+      <h1>Sanatı <em>karıştır</em>, boz, yeniden kur.</h1>
+      <p class="lead">Ebru teknesine damla bırak, ana renklerden yeni renkler üret, tablolardaki akımı bir dedektif gibi çöz. Her oda bir konuyu öğretir; her deneme Sanatçı Pasaportuna damga kazandırır.</p>
+      <div class="row">
+        <button class="btn primary" data-go="ebru">Ebru teknesine git</button>
+        <button class="btn" data-go="zar">Bana bir görev ver</button>
+      </div>
+    </div>
+    <figure class="hero-canvas" style="margin:0">
+      <canvas id="heroCv" width="900" height="560" aria-label="Kendi kendine oluşan ebru deseni. Tıklayarak damla ekleyebilirsin."></canvas>
+      <figcaption>Canlı ebru · dokun, damla ekle</figcaption>
+    </figure>
+  </div>
+  <div class="section-title"><h2>Atölye odaları</h2><span class="note" id="homeProgress"></span></div>
+  <div class="rooms" id="rooms"></div>
+</section>
+
+<!-- EBRU -->
+<section data-view="ebru" hidden>
+  <div class="room-head">
+    <div><div class="eyebrow">Geleneksel Türk sanatları</div><h2>Ebru Teknesi</h2>
+    <p>Kitreli suyun üstüne boya serp, biz ile çek, tarakla tara. Buradaki boyalar gerçek ebru gibi davranır: her yeni damla eskilerini iter, hiçbiri karışmaz.</p></div>
+  </div>
+  <div class="room">
+    <div>
+      <div class="stage-wrap"><canvas class="stage" id="ebruCv" width="960" height="640" aria-label="Ebru teknesi"></canvas></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn" id="ebBattal">Battal zemin serp</button>
+        <button class="btn" id="ebGelgit">Gel-git çek</button>
+        <button class="btn" id="ebTarak">Tara</button>
+        <button class="btn" id="ebCicek">Çiçek aç</button>
+        <button class="btn" id="ebClear">Suyu temizle</button>
+        <button class="btn accent" id="ebSave">Galeriye as</button>
+      </div>
+    </div>
+    <div class="side">
+      <div class="panel">
+        <h3>Alet çantası</h3>
+        <div class="seg" id="ebTools" role="group" aria-label="Alet">
+          <button data-t="damla" aria-pressed="true">Fırça (damla)</button>
+          <button data-t="biz" aria-pressed="false">Biz</button>
+          <button data-t="tarak" aria-pressed="false">Tarak</button>
+        </div>
+        <p class="sub" id="ebHint">Tıkla: damla bırak. Basılı tutup sürükle: boya serp.</p>
+        <div class="swatches" id="ebColors"></div>
+        <label class="field" for="ebSize"><span>Damla büyüklüğü <output id="ebSizeO">44</output></span><input type="range" id="ebSize" min="12" max="100" value="44"></label>
+        <label class="field" for="ebGap"><span>Tarak diş aralığı <output id="ebGapO">36</output></span><input type="range" id="ebGap" min="18" max="80" value="36"></label>
+      </div>
+      <div class="panel">
+        <h3>Ebru defteri</h3>
+        <ul class="facts">
+          <li>Ebru, 2014'te UNESCO İnsanlığın Somut Olmayan Kültürel Mirası listesine girdi.</li>
+          <li>Teknedeki su, geven bitkisinden elde edilen <b>kitre</b> ile koyulaştırılır.</li>
+          <li>Boyalara damlatılan <b>öd</b> (sığır safrası), boyanın batmadan suyun yüzünde açılmasını sağlar.</li>
+          <li>Fırçalar at kılından, sapları gül dalından yapılır.</li>
+          <li>Sıra hep aynıdır: önce <b>battal</b> zemin, sonra <b>biz</b> veya <b>tarak</b>, en son kâğıt yüzeye yatırılır.</li>
+          <li>Çiçekli ebrunun öncüsü Necmeddin Okyay'dır.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RENK -->
+<section data-view="renk" hidden>
+  <div class="room-head">
+    <div><div class="eyebrow">Sanat elemanları · Renk</div><h2>Renk Simyası</h2>
+    <p>Elinde yalnızca üç ana renk, beyaz ve siyah var. Damla damla karıştır, renk çemberinin 12 rengini keşfet, sonra gözünü hedef renklerle sına.</p></div>
+  </div>
+  <div class="room">
+    <div class="lab">
+      <div class="pots" id="pots"></div>
+      <div class="bowl-area">
+        <div class="bowl" id="bowl"><div class="paint" id="paint"></div><div class="swirl"></div></div>
+        <div class="mix-name" id="mixName">Kaba bir damla ekle</div>
+        <div class="mix-meta" id="mixMeta"></div>
+        <div class="row" style="justify-content:center">
+          <button class="btn" id="mixUndo">Son damlayı geri al</button>
+          <button class="btn" id="mixClear">Kabı boşalt</button>
+        </div>
+      </div>
+      <div class="panel" style="border-style:dashed">
+        <div class="row" style="justify-content:space-between"><h3>Hedef renk</h3><button class="btn" id="tNew">Yeni hedef</button></div>
+        <div class="target"><div class="tsw" id="tSw"></div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div class="row" style="justify-content:space-between"><span class="note">Benzerlik</span><b class="kbd" id="tPct">0%</b></div>
+            <div class="meter"><i id="tBar"></i></div>
+            <span class="note" id="tHint">Kabı boşalt ve bu rengi tutturmaya çalış. %96 ve üstü başarı sayılır.</span>
+            <div class="row"><button class="btn" id="tHintBtn">İpucu</button><span class="chip" id="tCount">0 / 5 tutturuldu</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="side">
+      <div class="panel">
+        <h3>Renk çemberin</h3>
+        <p class="sub">Keşfettiğin renkler çembere yerleşir. Parlayan halka kaptaki rengin <b>tamamlayıcısını</b> (zıt rengini) gösterir.</p>
+        <div class="wheel-wrap"><svg id="wheel" viewBox="0 0 300 300" role="img" aria-label="12 renkli renk çemberi"></svg></div>
+        <div class="row" id="wheelStats"></div>
+      </div>
+      <div class="panel">
+        <h3>Renk defteri</h3>
+        <ul class="facts">
+          <li><b>Ana renkler</b> başka renklerin karışımıyla elde edilemez: kırmızı, sarı, mavi.</li>
+          <li><b>Ara renkler</b> iki ana rengin eşit karışımıdır: turuncu, yeşil, mor.</li>
+          <li><b>Üçüncül renkler</b> bir ana renk ile yanındaki ara rengin karışımıdır.</li>
+          <li>Beyaz eklemek <b>açık ton</b>, siyah eklemek <b>koyu ton</b> yapar. Bu açıklık-koyuluk farkına <b>değer</b> denir.</li>
+          <li>Çemberde karşı karşıya duran renkler <b>tamamlayıcıdır</b>; yan yana konunca birbirini parlatır.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEDEKTİF -->
+<section data-view="dedektif" hidden>
+  <div class="room-head">
+    <div><div class="eyebrow">Sanat tarihi · Akımlar</div><h2>Akım Dedektifi</h2>
+    <p>Bu tabloları kimse çizmedi; bilgisayar her seferinde bir akımın kurallarıyla yeni bir eser üretiyor. Ezber işe yaramaz: ipuçlarına bak, akımı bul.</p></div>
+  </div>
+  <div class="room">
+    <div>
+      <div class="frame"><div class="frame-in"><canvas id="detCv" width="800" height="560" aria-label="Tahmin edilecek eser"></canvas></div></div>
+      <div class="plaque" id="plaque"><b>Eser No. 1</b>Sanatçı: bilinmiyor · Akım: ???</div>
+    </div>
+    <div class="side">
+      <div class="panel">
+        <div class="score"><div><b id="dOk">0</b><span>Doğru</span></div><div><b id="dStreak">0</b><span>Seri</span></div><div><b id="dBest">0</b><span>En iyi seri</span></div></div>
+        <h3>Bu eser hangi akımdan?</h3>
+        <div class="opts" id="dOpts"></div>
+        <div class="row"><button class="btn" id="dHint">İpucu göster</button><button class="btn primary" id="dNext" hidden>Sonraki eser</button></div>
+        <p class="note" id="dHintText" hidden></p>
+        <div class="reveal" id="dReveal" hidden></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MÜZE GECESİ -->
+<section data-view="muze" hidden class="museum-night">
+  <div class="room-head">
+    <div><div class="eyebrow">Bilgi yarışması</div><h2>Müze Gecesi</h2>
+    <p>Müze kapandı, bekçi sensin. Eserler sana soru soruyor: 10 soru, her biri 20 saniye. İki jokerin var.</p></div>
+  </div>
+  <div class="quiz" id="quiz"></div>
+</section>
+
+<!-- DENGE -->
+<section data-view="denge" hidden>
+  <div class="room-head">
+    <div><div class="eyebrow">Tasarım ilkeleri · Denge, vurgu</div><h2>Kompozisyon Terazisi</h2>
+    <p>Her şeklin bir görsel ağırlığı var: büyük, koyu ve doygun renkli şekiller daha ağır basar. Şekilleri sürükle, terazinin nasıl tepki verdiğini izle.</p></div>
+  </div>
+  <div class="room">
+    <div>
+      <div class="stage-wrap"><canvas class="stage" id="dgCv" width="900" height="560" aria-label="Kompozisyon alanı"></canvas></div>
+      <div class="beam-wrap"><canvas id="beamCv" width="900" height="150" aria-label="Görsel ağırlık terazisi"></canvas></div>
+    </div>
+    <div class="side">
+      <div class="panel">
+        <h3>Şekil ekle</h3>
+        <div class="row">
+          <button class="btn" data-add="circle">Daire</button>
+          <button class="btn" data-add="square">Kare</button>
+          <button class="btn" data-add="triangle">Üçgen</button>
+        </div>
+        <div class="swatches" id="dgColors"></div>
+        <label class="field" for="dgSize"><span>Seçili şeklin boyu <output id="dgSizeO">90</output></span><input type="range" id="dgSize" min="30" max="240" value="90"></label>
+        <div class="row">
+          <button class="btn" id="dgDel">Seçileni sil</button>
+          <button class="btn" id="dgMirror">Ayna kopyasını ekle</button>
+          <button class="btn" id="dgClear">Temizle</button>
+        </div>
+        <div class="seg" id="dgGuides" role="group" aria-label="Kılavuz">
+          <button data-g="none" aria-pressed="false">Kılavuz yok</button>
+          <button data-g="center" aria-pressed="true">Orta eksen</button>
+          <button data-g="thirds" aria-pressed="false">Üçler kuralı</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Görevler</h3>
+        <ul class="tasks" id="dgTasks"></ul>
+        <p class="note">Kırmızı nokta, kompozisyonun <b>görsel ağırlık merkezi</b>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÇİNİ -->
+<section data-view="cini" hidden>
+  <div class="room-head">
+    <div><div class="eyebrow">Geleneksel Türk sanatları · Simetri</div><h2>Çini Aynası</h2>
+    <p>İznik ustalarının paletiyle çiz. Tek bir dokunuşun, seçtiğin eksen sayısı kadar kopyalanır: ışınsal simetrinin büyüsü.</p></div>
+  </div>
+  <div class="room">
+    <div>
+      <div class="stage-wrap cini-stage"><canvas id="ciniCv" width="720" height="720" aria-label="Çini çizim alanı"></canvas><canvas class="ov" id="ciniOv" width="720" height="720"></canvas></div>
+      <div class="row" style="margin-top:12px;justify-content:center">
+        <button class="btn" id="cnUndo">Geri al</button>
+        <button class="btn" id="cnClear">Temizle</button>
+        <button class="btn" id="cnSample">Örnek desen</button>
+        <button class="btn accent" id="cnSave">Galeriye as</button>
+      </div>
+    </div>
+    <div class="side">
+      <div class="panel">
+        <h3>Nakkaş masası</h3>
+        <div class="seg" id="cnMode" role="group" aria-label="Çizim aracı">
+          <button data-m="firca" aria-pressed="true">Fırça</button>
+          <button data-m="lale" aria-pressed="false">Lale</button>
+          <button data-m="karanfil" aria-pressed="false">Karanfil</button>
+          <button data-m="hancer" aria-pressed="false">Yaprak</button>
+          <button data-m="cintemani" aria-pressed="false">Çintemani</button>
+        </div>
+        <div class="swatches" id="cnColors"></div>
+        <label class="field" for="cnN"><span>Simetri ekseni <output id="cnNO">8</output></span><input type="range" id="cnN" min="2" max="16" step="1" value="8"></label>
+        <label class="field" for="cnSize"><span>Kalınlık / motif boyu <output id="cnSizeO">8</output></span><input type="range" id="cnSize" min="2" max="24" value="8"></label>
+        <div class="seg" id="cnMirror" role="group" aria-label="Ayna">
+          <button data-v="1" aria-pressed="true">Aynalı (kaleydoskop)</button>
+          <button data-v="0" aria-pressed="false">Sadece döndür</button>
+        </div>
+        <p class="note" id="cnCount">0 dokunuş</p>
+      </div>
+      <div class="panel">
+        <h3>Çini defteri</h3>
+        <ul class="facts">
+          <li>İznik çiniciliği 16. yüzyılda, Kanuni ve II. Selim döneminde zirveye ulaştı.</li>
+          <li>Kabarık <b>mercan kırmızısı</b> yalnızca bu dönemde elde edilebildi; sırrı bugün hâlâ tartışılır.</li>
+          <li>En sevilen motifler lale, karanfil, sümbül, hançer yaprak ve rumidir.</li>
+          <li>Rüstem Paşa Camii ve Topkapı Sarayı, İznik çinilerinin en güzel örneklerini barındırır.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERSPEKTİF -->
+<section data-view="perspektif" hidden>
+  <div class="room-head">
+    <div><div class="eyebrow">Mekân ve derinlik</div><h2>Perspektif Laboratuvarı</h2>
+    <p>Boş alanda sürükleyerek bir kutunun ön yüzünü çiz; kutu kendiliğinden kaçış noktasına doğru uzar. Sarı kaçış noktasını tut ve gezdir: bütün sahne seninle birlikte döner.</p></div>
+  </div>
+  <div class="room">
+    <div>
+      <div class="stage-wrap"><canvas class="stage" id="pCv" width="900" height="560" aria-label="Perspektif çizim alanı"></canvas></div>
+      <p class="note" id="pLive" style="margin-top:10px">Sahnede 0 kutu var.</p>
+    </div>
+    <div class="side">
+      <div class="panel">
+        <h3>Çizim masası</h3>
+        <label class="field" for="pDepth"><span>Kutuların derinliği <output id="pDepthO">35%</output></span><input type="range" id="pDepth" min="5" max="90" value="35"></label>
+        <div class="seg" id="pGuides" role="group" aria-label="Kılavuz çizgileri">
+          <button data-v="1" aria-pressed="true">Kaçış çizgileri açık</button>
+          <button data-v="0" aria-pressed="false">Kapalı</button>
+        </div>
+        <div class="row">
+          <button class="btn" id="pStreet">Sokak sahnesi</button>
+          <button class="btn" id="pUndo">Son kutuyu sil</button>
+          <button class="btn" id="pClear">Temizle</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Perspektif defteri</h3>
+        <ul class="facts">
+          <li><b>Ufuk çizgisi</b> senin göz hizandır. Ufkun üstündeki kutuların altını, altındakilerin üstünü görürsün.</li>
+          <li><b>Kaçış noktası</b>, derinliğe giden tüm paralel çizgilerin birleştiği noktadır.</li>
+          <li>Tek nokta perspektifi Rönesans'ta Brunelleschi sistemleştirdi.</li>
+          <li>Leonardo, Son Akşam Yemeği'nde kaçış noktasını İsa'nın başına yerleştirerek bakışı oraya topladı.</li>
+          <li>Minyatürde ise bu kural yoktur: uzaktaki şeyler küçülmez, sayfada yukarı çıkar.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ZAR -->
+<section data-view="zar" hidden>
+  <div class="room-head">
+    <div><div class="eyebrow">Yaratıcı düşünme</div><h2>İlham Zarı</h2>
+    <p>Boş kâğıt korkusuna son. Zarları at: konu, kısıt, teknik ve hedef ilke rastgele gelir. Beğendiğin zarı kilitle, diğerlerini yeniden at. Sonra süreyi başlat ve defterine çiz.</p></div>
+  </div>
+  <div class="reels" id="reels"></div>
+  <div class="row" style="margin:14px 0 20px"><button class="btn primary" id="zRoll">Zarları at</button><span class="note">Kilitli zarlar yerinde kalır.</span></div>
+  <div class="room">
+    <div class="panel">
+      <h3>Görevin</h3>
+      <div class="challenge" id="zText"></div>
+      <div class="clock" id="zClock">10:00</div>
+      <div class="row" style="justify-content:center">
+        <div class="seg" id="zDur" role="group" aria-label="Süre"><button data-m="5" aria-pressed="false">5 dk</button><button data-m="10" aria-pressed="true">10 dk</button><button data-m="15" aria-pressed="false">15 dk</button></div>
+        <button class="btn" id="zStart">Süreyi başlat</button>
+        <button class="btn accent" id="zDone">Bitirdim</button>
+      </div>
+    </div>
+    <div class="side">
+      <div class="panel">
+        <h3>Tuhaf soru</h3>
+        <p class="challenge" id="zOdd" style="font-size:15px"></p>
+        <button class="btn" id="zOddNext">Başka bir soru</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PASAPORT -->
+<section data-view="pasaport" hidden>
+  <div class="room-head">
+    <div><div class="eyebrow">İlerleme</div><h2>Sanatçı Pasaportu</h2>
+    <p>Her odada bir şeyler başardıkça pasaportuna damga basılır. Galerine astığın eserler de burada sergilenir. Bunlar yalnızca bu tarayıcıda saklanır.</p></div>
+  </div>
+  <div class="pass">
+    <div class="side">
+      <div class="id-card" id="idCard"></div>
+      <div class="panel">
+        <h3>Pasaportu sıfırla</h3>
+        <p class="sub">Tüm puanlar, damgalar ve galeri silinir.</p>
+        <div class="row"><button class="btn" id="resetAsk">Sıfırla</button><button class="btn accent" id="resetYes" hidden>Evet, hepsini sil</button><button class="btn" id="resetNo" hidden>Vazgeç</button></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:22px;min-width:0">
+      <div><div class="section-title"><h2>Damgalar</h2><span class="note" id="stampCount"></span></div><div class="stamps" id="stamps"></div></div>
+      <div><div class="section-title"><h2>Galerim</h2><span class="note">Görsele basılı tutarak ya da sağ tıklayarak kaydedebilirsin.</span></div><div class="gallery" id="gallery"></div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+"use strict";
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const rnd=(a,b)=>a+Math.random()*(b-a), rint=(a,b)=>Math.floor(rnd(a,b+1)), pick=a=>a[Math.floor(Math.random()*a.length)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), TAU=Math.PI*2;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function cpos(cv,e){const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]}
+const toHex=rgb=>"#"+rgb.map(v=>Math.round(clamp(v,0,1)*255).toString(16).padStart(2,"0")).join("");
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- Kayıt, puan, damga ---------- */
+const store={get(k,d){try{const v=localStorage.getItem("hayal."+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("hayal."+k,JSON.stringify(v));return true}catch(e){return false}}};
+const S=Object.assign({xp:0,stamps:{},colors:{},n:{}},store.get("state",{}));
+let GALLERY=store.get("gallery",[]);
+const save=()=>store.set("state",S);
+const bump=(k,by=1)=>{S.n[k]=(S.n[k]||0)+by;save();return S.n[k]};
+const LEVELS=[[0,"Çırak"],[150,"Kalfa"],[400,"Usta"],[800,"Üstat"],[1400,"Sanat Dehası"]];
+const lvIndex=xp=>{let i=0;LEVELS.forEach((l,k)=>{if(xp>=l[0])i=k});return i};
+const STAMPS=[
+  {id:"ebru_damla",ab:"EB",name:"Damla Ustası",desc:"Ebru teknesine 15 damla bırak."},
+  {id:"ebru_desen",ab:"BZ",name:"Biz ve Tarak",desc:"Biz ya da tarakla boyayı çekip desen yap."},
+  {id:"renk_ara",ab:"AR",name:"Ara Renk Kâşifi",desc:"Turuncu, yeşil ve moru keşfet."},
+  {id:"renk_cember",ab:"RÇ",name:"Renk Çemberi",desc:"Çemberin 12 rengini de keşfet."},
+  {id:"renk_ton",ab:"TN",name:"Değer Ustası",desc:"Açık ton, koyu ton ve gri elde et."},
+  {id:"renk_hedef",ab:"HD",name:"Kalibre Göz",desc:"Hedef rengi 5 kez tuttur."},
+  {id:"det_10",ab:"DT",name:"Sanat Dedektifi",desc:"10 eserin akımını doğru bil."},
+  {id:"det_seri",ab:"KG",name:"Keskin Göz",desc:"Art arda 5 eseri doğru bil."},
+  {id:"muze_8",ab:"MG",name:"Müze Bekçisi",desc:"Müze Gecesi'nde 10 sorudan en az 8'ini bil."},
+  {id:"denge_sim",ab:"SD",name:"Simetrik Denge",desc:"Ayna gibi simetrik bir kompozisyon kur."},
+  {id:"denge_asim",ab:"AD",name:"Asimetrik Denge",desc:"Farklı öğelerle dengede duran bir kompozisyon kur."},
+  {id:"denge_uc",ab:"ÜK",name:"Üçler Kuralı",desc:"Vurgu öğesini üçler kuralı noktasına yerleştir."},
+  {id:"cini",ab:"ÇN",name:"Çini Nakkaşı",desc:"En az 4 eksenli simetriyle 25 dokunuşluk desen yap."},
+  {id:"persp",ab:"PR",name:"Perspektif Mimarı",desc:"Ufkun hem altında hem üstünde kutu olan 3 kutuluk sahne kur."},
+  {id:"zar_1",ab:"İZ",name:"İlk Meydan Okuma",desc:"İlham Zarı'ndan bir görevi bitir."},
+  {id:"zar_3",ab:"CS",name:"Cesur Sanatçı",desc:"3 meydan okuma bitir."},
+  {id:"galeri",ab:"GL",name:"Sergi Açılışı",desc:"Galerine ilk eserini as."}
+];
+function toast(html,ms=2600){const t=document.createElement("div");t.className="toast";t.innerHTML=html;$("#toasts").appendChild(t);setTimeout(()=>t.remove(),ms)}
+function confetti(n=40){if(reduced)return;const cols=["#CF3E28","#C98A0C","#0A8A84","#1F4BB0","#F2BE4B","#3CCFC4"];for(let i=0;i<n;i++){const c=document.createElement("i");c.className="confetti";c.style.left=rnd(0,100)+"vw";c.style.background=pick(cols);c.style.animationDelay=rnd(0,.4)+"s";c.style.animationDuration=rnd(1.2,2)+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),2600)}}
+function addXP(n){const before=lvIndex(S.xp);S.xp+=n;save();renderXP();const after=lvIndex(S.xp);if(after>before){toast(`Seviye atladın: <b>${LEVELS[after][1]}</b>`,3500);confetti(70)}}
+function award(id){if(S.stamps[id])return;const st=STAMPS.find(s=>s.id===id);if(!st)return;S.stamps[id]=Date.now();save();toast(`Pasaportuna damga: <b>${st.name}</b>`,3400);confetti();addXP(50);renderHome()}
+function renderXP(){$("#xpLv").textContent=LEVELS[lvIndex(S.xp)][1];$("#xpN").textContent=S.xp+" puan"}
+function addToGallery(cv,title){const t=document.createElement("canvas");const sz=420;t.width=sz;t.height=Math.round(sz*cv.height/cv.width);t.getContext("2d").drawImage(cv,0,0,t.width,t.height);let img;try{img=t.toDataURL("image/jpeg",.82)}catch(e){toast("Görsel kaydedilemedi.");return}GALLERY.unshift({img,title,d:new Date().toLocaleDateString("tr-TR")});GALLERY=GALLERY.slice(0,12);if(!store.set("gallery",GALLERY)){GALLERY=GALLERY.slice(0,6);store.set("gallery",GALLERY)}toast(`Eserin galeriye asıldı: <b>${title}</b>`);addXP(10);award("galeri")}
+
+/* ---------- Odalar ve yönlendirme ---------- */
+const ROOMS=[
+  {id:"ebru",name:"Ebru Teknesi",desc:"Suyun üstünde boya serp, biz ve tarakla desen çek.",kz:"Geleneksel sanatlar",art:"radial-gradient(circle at 30% 60%,#b3261e 0 16%,#efe6cf 16% 22%,#1d2f6f 22% 34%,transparent 34%),radial-gradient(circle at 75% 40%,#d9a21b 0 14%,#efe6cf 14% 19%,#1f7a4d 19% 30%,transparent 30%),#efe6cf"},
+  {id:"renk",name:"Renk Simyası",desc:"Üç ana renkten 12 renklik çemberi damla damla keşfet.",kz:"Renk, değer, renk çemberi",art:"conic-gradient(from 0deg,#e31f22,#f37021,#f9a01b,#fcd116,#a5c63b,#2e9d48,#1a8a8a,#1f5aa6,#3f3d99,#6a2c91,#a1287e,#e31f22)"},
+  {id:"dedektif",name:"Akım Dedektifi",desc:"Bilgisayarın ürettiği eserlerde akımın izlerini sür.",kz:"Sanat akımları",art:"linear-gradient(90deg,#111 0 6px,transparent 6px) 0 0/90px 100%,linear-gradient(#111 0 6px,transparent 6px) 0 0/100% 48px,linear-gradient(90deg,#d62718 0 33%,#f4f1e8 33% 66%,#1b4fa0 66%)"},
+  {id:"muze",name:"Müze Gecesi",desc:"Eserlerin sorduğu 10 soruya karşı süreyle yarış.",kz:"Sanat kültürü, müzeler",art:"radial-gradient(circle at 80% 30%,#f2be4b 0 7%,transparent 8%),radial-gradient(ellipse at 50% 120%,#3a4f9a,transparent 70%),#0d1530"},
+  {id:"denge",name:"Kompozisyon Terazisi",desc:"Şekillerin görsel ağırlığını tart, dengeyi kur.",kz:"Denge, vurgu, üçler kuralı",art:"radial-gradient(circle at 25% 50%,#1F4BB0 0 18%,transparent 19%),radial-gradient(circle at 72% 46%,#CF3E28 0 10%,transparent 11%),radial-gradient(circle at 86% 62%,#CF3E28 0 7%,transparent 8%),#faf8f3"},
+  {id:"cini",name:"Çini Aynası",desc:"İznik paletiyle ışınsal simetride desen çiz.",kz:"Simetri, motif, çini",art:"repeating-conic-gradient(from 0deg at 50% 50%,#1f3f9a 0 15deg,#f6f3ea 15deg 30deg,#1ba3a6 30deg 45deg,#f6f3ea 45deg 60deg)"},
+  {id:"perspektif",name:"Perspektif Laboratuvarı",desc:"Kaçış noktasını gezdir, kutular derinleşsin.",kz:"Tek nokta perspektif",art:"linear-gradient(#bfd8f0 0 45%,#c9b58f 45%)"},
+  {id:"zar",name:"İlham Zarı",desc:"Konu, kısıt, teknik ve ilke zarlarıyla yaratıcı görevler.",kz:"Yaratıcı düşünme",art:"repeating-linear-gradient(45deg,#C98A0C 0 14px,#E9B949 14px 28px)"}
+];
+const NAV=[["home","Giriş"],...ROOMS.map(r=>[r.id,r.name]),["pasaport","Pasaport"]];
+$("#nav").innerHTML=NAV.map(([id,n])=>`<button data-go="${id}">${n}</button>`).join("");
+$("#rooms").innerHTML=ROOMS.map(r=>`<button class="room-card" data-go="${r.id}"><div class="art" style="background:${r.art}"></div><div class="body"><h3>${r.name}</h3><p>${r.desc}</p><div class="kz">${r.kz}</div></div></button>`).join("");
+function renderHome(){const n=Object.keys(S.stamps).length;$("#homeProgress").textContent=`${n} / ${STAMPS.length} damga toplandı`}
+
+const inits={}, ticks={}, leaves={};
+let current=null; const inited=new Set();
+function go(view){
+  if(!document.querySelector(`[data-view="${view}"]`))view="home";
+  if(current&&leaves[current])leaves[current]();
+  $$("[data-view]").forEach(s=>s.hidden=s.dataset.view!==view);
+  $$("#nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.go===view?"page":"false"));
+  current=view;
+  if(!inited.has(view)&&inits[view]){inited.add(view);inits[view]()}
+  if(view==="pasaport")renderPassport();
+  if(view==="home")renderHome();
+  const nb=$(`#nav button[data-go="${view}"]`);if(nb)nb.scrollIntoView({block:"nearest",inline:"center"});
+  if(location.hash.slice(1)!==view){try{history.replaceState(null,"","#"+view)}catch(e){}}
+  window.scrollTo({top:0});
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){e.preventDefault();go(b.dataset.go)}});
+window.addEventListener("hashchange",()=>go(location.hash.slice(1)||"home"));
+function loop(){if(ticks[current])ticks[current]();requestAnimationFrame(loop)}
+function segment(el,cb){el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$$("button",el).forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));cb(b)})}
+function bindRange(id,cb,fmt=v=>v){const i=$("#"+id),o=$("#"+id+"O");const f=()=>{o.textContent=fmt(i.value);cb&&cb(+i.value)};i.addEventListener("input",f);f();return i}
+
+/* ---------- Ebru motoru (Jaffer'in matematiksel ebru dönüşümleri) ---------- */
+function createMarbler(cv,water){
+  const ctx=cv.getContext("2d"),W=cv.width,H=cv.height;
+  let drops=[],anims=[],dirty=true;
+  const circ=(cx,cy,r)=>{const n=Math.min(360,Math.max(36,Math.round(r*1.5)));const a=new Array(n);for(let i=0;i<n;i++){const t=i/n*TAU;a[i]=[cx+r*Math.cos(t),cy+r*Math.sin(t)]}return a};
+  function push(cx,cy,r,skip){const r2=r*r;for(const d of drops){if(d===skip)continue;const P=d.pts;for(let i=0;i<P.length;i++){const p=P[i],dx=p[0]-cx,dy=p[1]-cy,m=dx*dx+dy*dy||1e-6,s=Math.sqrt(1+r2/m);p[0]=cx+dx*s;p[1]=cy+dy*s}}}
+  function drop(cx,cy,r,col,instant){if(instant){push(cx,cy,r);drops.push({col,pts:circ(cx,cy,r)});dirty=true;return}const d={col,pts:circ(cx,cy,.5)};drops.push(d);anims.push({d,cx,cy,R:r,k:0,K:12})}
+  function stylus(bx,by,mx,my,amt,sig){const s2=2*sig*sig,lim2=16*sig*sig;for(const d of drops)for(const p of d.pts){const dx=p[0]-bx,dy=p[1]-by,d2=dx*dx+dy*dy;if(d2>lim2)continue;const f=amt*Math.exp(-d2/s2);p[0]+=f*mx;p[1]+=f*my}dirty=true}
+  function comb(bx,by,mx,my,amt,gap,sig){const nx=-my,ny=mx,s2=2*sig*sig,lim=16*sig*sig;for(const d of drops)for(const p of d.pts){const dx=p[0]-bx,dy=p[1]-by,u=dx*mx+dy*my;if(u*u>lim)continue;const t=dx*nx+dy*ny,o=t-Math.round(t/gap)*gap,d2=o*o+u*u;const f=amt*Math.exp(-d2/s2);p[0]+=f*mx;p[1]+=f*my}dirty=true}
+  function line(bx,by,mx,my,a,l){const nx=-my,ny=mx;for(const d of drops)for(const p of d.pts){const dist=Math.abs((p[0]-bx)*nx+(p[1]-by)*ny),f=a*l/(dist+l);p[0]+=f*mx;p[1]+=f*my}dirty=true}
+  const inView=p=>p[0]>-60&&p[0]<W+60&&p[1]>-60&&p[1]<H+60;
+  function inside(P,x,y){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+  function resample(){
+    for(const d of drops){const P=d.pts;if(P.length>6000)continue;const out=[];for(let i=0;i<P.length;i++){const p=P[i],q=P[(i+1)%P.length];out.push(p);if(!inView(p)&&!inView(q))continue;const dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy);if(L>4){const k=Math.min(30,Math.ceil(L/4));for(let j=1;j<k;j++)out.push([p[0]+dx*j/k,p[1]+dy*j/k])}}d.pts=out}
+    // görünmeyenleri temizle: tamamen dışarıda olanlar ve tuvali bütünüyle örten bir damlanın altında kalanlar
+    drops=drops.filter(d=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const p of d.pts){if(p[0]<x0)x0=p[0];if(p[0]>x1)x1=p[0];if(p[1]<y0)y0=p[1];if(p[1]>y1)y1=p[1]}return x1>0&&x0<W&&y1>0&&y0<H});
+    for(let i=drops.length-1;i>0;i--){const P=drops[i].pts;if(anims.some(a=>a.d===drops[i]))continue;let any=false;for(const p of P){if(p[0]>0&&p[0]<W&&p[1]>0&&p[1]<H){any=true;break}}if(!any&&inside(P,W/2,H/2)&&inside(P,1,1)&&inside(P,W-1,H-1)){drops=drops.slice(i);break}}
+  }
+  function step(){for(const a of anims){a.k++;push(a.cx,a.cy,a.R/Math.sqrt(a.K),a.d);a.d.pts=circ(a.cx,a.cy,a.R*Math.sqrt(a.k/a.K))}const was=anims.length;anims=anims.filter(a=>a.k<a.K);if(was&&!anims.length)resample();dirty=true}
+  function draw(){ctx.fillStyle=water;ctx.fillRect(0,0,W,H);for(const d of drops){const P=d.pts;ctx.beginPath();ctx.moveTo(P[0][0],P[0][1]);for(let i=1;i<P.length;i++)ctx.lineTo(P[i][0],P[i][1]);ctx.closePath();ctx.fillStyle=d.col;ctx.fill()}}
+  return {W,H,cv,drop,stylus,comb,line,resample,
+    tick(){if(anims.length)step();if(dirty){draw();dirty=false}},
+    clear(){drops=[];anims=[];dirty=true},
+    get count(){return drops.length},
+    battal(cols,n=70){const k=Math.sqrt(W*H/(960*640));for(let i=0;i<n;i++)drop(rnd(0,W),rnd(0,H),rnd(38,74)*k,pick(cols),true);resample()},
+    gelgit(gap=46,a=60){let dir=1;for(let y=gap/2;y<H;y+=gap){line(0,y,dir,0,a,9);dir*=-1}resample()},
+    tarakli(gap=26,a=34){let dir=1;for(let x=gap/2;x<W;x+=gap){line(x,0,0,dir,a,6);dir*=-1}resample()},
+    cicek(cx,cy,cols){const rings=[72,58,46,34,23,13];rings.forEach((r,i)=>drop(cx,cy,r,cols[i%cols.length],true));const petals=rint(5,8),off=rnd(0,TAU);for(let k=0;k<petals;k++){const a=off+k*TAU/petals,mx=-Math.cos(a),my=-Math.sin(a);for(let s=210;s>14;s-=5)stylus(cx-mx*s,cy-my*s,mx,my,4.6,11);resample()}}
+  };
+}
+
+/* ---------- Ana sayfa canlı ebrusu ---------- */
+const HERO_COLS=["#1d2f6f","#b3261e","#d9a21b","#1f7a4d","#f7f3ea","#d46a8c","#0e6f7a"];
+const hero=createMarbler($("#heroCv"),"#efe6cf");
+let heroT=0,heroSweep=null,heroN=0;
+hero.battal(HERO_COLS,40);hero.tick();
+$("#heroCv").addEventListener("click",e=>{const[x,y]=cpos(hero.cv,e);hero.drop(x,y,rnd(30,55),pick(HERO_COLS))});
+ticks.home=()=>{
+  const now=performance.now();
+  if(heroSweep){const s=heroSweep;s.t+=1;const x=s.t*12,y=s.y+Math.sin(s.t*.18)*70;if(s.px!=null){const dx=x-s.px,dy=y-s.py,L=Math.hypot(dx,dy)||1;hero.stylus(s.px,s.py,dx/L,dy/L,L*.85,11);if(s.t%3===0)hero.resample()}s.px=x;s.py=y;if(x>hero.W+40){heroSweep=null;hero.resample()}}
+  else if(now-heroT>720){heroT=now;heroN++;if(heroN%14===0)heroSweep={t:0,y:rnd(160,400),px:null};else if(heroN%70===0){hero.clear();hero.battal(HERO_COLS,40)}else hero.drop(rnd(60,hero.W-60),rnd(60,hero.H-60),rnd(24,58),pick(HERO_COLS))}
+  hero.tick();
+};
+
+/* ---------- Ebru odası ---------- */
+inits.ebru=()=>{
+  const COLS=[["Lacivert","#1d2f6f"],["Kök kırmızısı","#b3261e"],["Hardal","#d9a21b"],["Zümrüt","#1f7a4d"],["Gül kurusu","#d46a8c"],["Toprak","#7a4a2a"],["Çivit","#0e6f7a"],["Beyaz","#f7f3ea"],["İs karası","#1b1b1f"]];
+  const m=createMarbler($("#ebruCv"),"#efe6cf");
+  let col=COLS[0][1],tool="damla",size=44,gap=36,drag=null,dragDist=0;
+  $("#ebColors").innerHTML=COLS.map(([n,h],i)=>`<button class="sw" style="background:${h}" title="${n}" aria-label="${n}" aria-pressed="${i===0}" data-c="${h}"></button>`).join("");
+  segment($("#ebColors"),b=>col=b.dataset.c);
+  const hints={damla:"Tıkla: damla bırak. Basılı tutup sürükle: boya serp.",biz:"Sürükle: ince bir çubukla boyayı çek. Kıvrımlı çizerek dene.",tarak:"Sürükle: tarağın tüm dişleri aynı anda boyayı tarar."};
+  segment($("#ebTools"),b=>{tool=b.dataset.t;$("#ebHint").textContent=hints[tool]});
+  bindRange("ebSize",v=>size=v);bindRange("ebGap",v=>gap=v);
+  const cv=m.cv;
+  const countDrop=()=>{if(bump("ebruDrops")>=15)award("ebru_damla")};
+  cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);const[x,y]=cpos(cv,e);drag={x,y,acc:0};if(tool==="damla"){m.drop(x,y,size,col);countDrop()}});
+  cv.addEventListener("pointermove",e=>{if(!drag)return;const[x,y]=cpos(cv,e);const dx=x-drag.x,dy=y-drag.y,L=Math.hypot(dx,dy);if(L<2)return;const mx=dx/L,my=dy/L;
+    if(tool==="damla"){drag.acc+=L;if(drag.acc>38){drag.acc=0;m.drop(x+rnd(-8,8),y+rnd(-8,8),size*rnd(.25,.45),col);countDrop()}}
+    else{const steps=Math.ceil(L/6);for(let s=0;s<steps;s++){const bx=drag.x+dx*s/steps,by=drag.y+dy*s/steps,amt=L/steps*.9;tool==="biz"?m.stylus(bx,by,mx,my,amt,10):m.comb(bx,by,mx,my,amt,gap,6)}m.resample();dragDist+=L;if(dragDist>1400&&m.count>=5)award("ebru_desen")}
+    drag.x=x;drag.y=y});
+  const end=()=>{if(drag&&tool!=="damla")m.resample();drag=null};
+  cv.addEventListener("pointerup",end);cv.addEventListener("pointercancel",end);
+  const pal=COLS.map(c=>c[1]);
+  $("#ebBattal").onclick=()=>{m.battal(pal.slice(0,7));bump("ebruDrops",30);countDrop()};
+  $("#ebGelgit").onclick=()=>{if(!m.count){toast("Önce battal zemin serp ya da birkaç damla bırak.");return}m.gelgit(gap+10,60);dragDist+=800;if(dragDist>1400)award("ebru_desen")};
+  $("#ebTarak").onclick=()=>{if(!m.count){toast("Taranacak boya yok. Önce zemin serp.");return}m.tarakli(Math.max(14,gap*.7),32);dragDist+=800;if(dragDist>1400)award("ebru_desen")};
+  $("#ebCicek").onclick=()=>{const cs=shuffle(pal.slice(0,7));m.cicek(rnd(220,m.W-220),rnd(180,m.H-180),cs);bump("ebruDrops",6);countDrop()};
+  $("#ebClear").onclick=()=>m.clear();
+  $("#ebSave").onclick=()=>{if(!m.count){toast("Tekne boş. Önce bir desen oluştur.");return}addToGallery(cv,"Ebru")};
+  // örnek bir başlangıç: battal zemin + gel-git
+  m.battal(pal.slice(0,7));m.gelgit(56,50);
+  ticks.ebru=()=>m.tick();
+};
+
+/* ---------- Renk Simyası ---------- */
+const RYB={w:[1,1,1],r:[.89,.11,.13],y:[1,.86,.1],b:[.12,.33,.68],ry:[.98,.5,.08],rb:[.5,.14,.52],yb:[.1,.62,.26],ryb:[.24,.15,.09]};
+function ryb2rgb(r,y,b){const c=RYB,o=[0,0,0];for(let i=0;i<3;i++)o[i]=c.w[i]*(1-r)*(1-y)*(1-b)+c.r[i]*r*(1-y)*(1-b)+c.y[i]*(1-r)*y*(1-b)+c.b[i]*(1-r)*(1-y)*b+c.ry[i]*r*y*(1-b)+c.rb[i]*r*(1-y)*b+c.yb[i]*(1-r)*y*b+c.ryb[i]*r*y*b;return o}
+function mixRGB(c){const{R=0,Y=0,B=0,W=0,K=0}=c,h=R+Y+B,t=h+W+K;if(!t)return null;if(!h){const g=W/t;return[g,g,g]}const m=Math.max(R,Y,B),base=ryb2rgb(R/m,Y/m,B/m);return base.map(v=>v*h/t+W/t)}
+const WHEEL=[["1:0:0","Kırmızı","ana"],["2:1:0","Kırmızı-turuncu","üçüncül"],["1:1:0","Turuncu","ara"],["1:2:0","Sarı-turuncu","üçüncül"],["0:1:0","Sarı","ana"],["0:2:1","Sarı-yeşil","üçüncül"],["0:1:1","Yeşil","ara"],["0:1:2","Mavi-yeşil","üçüncül"],["0:0:1","Mavi","ana"],["1:0:2","Mavi-mor","üçüncül"],["1:0:1","Mor","ara"],["2:0:1","Kırmızı-mor","üçüncül"]];
+const keyCounts=k=>{const[R,Y,B]=k.split(":").map(Number);return{R,Y,B}};
+function wheelPos(R,Y,B){if(R&&Y&&!B)return 4*Y/(R+Y);if(Y&&B&&!R)return 4+4*B/(Y+B);if(B&&R&&!Y)return 8+4*R/(B+R);if(R)return 0;if(Y)return 4;return 8}
+function classify(c){const{R=0,Y=0,B=0,W=0,K=0}=c,h=R+Y+B;
+  if(!h&&!W&&!K)return null;
+  if(!h)return W&&K?{id:"gri",name:"Gri",kind:"nötr",note:"Beyaz ile siyah karışınca renksiz (akromatik) gri oluşur."}:{id:null,name:W?"Beyaz":"Siyah",kind:"nötr",note:"Beyaz ve siyah renk çemberinde yer almaz; değer (açıklık-koyuluk) için kullanılır."};
+  if(R&&Y&&B)return{id:"kahve",name:"Kırık renk (toprak tonu)",kind:"kırık",note:"Üç ana renk bir araya gelince renk kırılır; kahverengi, haki gibi toprak tonları oluşur.",wi:null};
+  const g=gcd(gcd(R,Y),B),key=`${R/g}:${Y/g}:${B/g}`;let wi=WHEEL.findIndex(w=>w[0]===key),exact=wi>=0;
+  if(!exact)wi=Math.round(wheelPos(R,Y,B))%12;
+  const base=WHEEL[wi];let name=exact?base[1]:base[1]+"ya yakın",kind=exact?base[2]:"karışım",id=exact&&!W&&!K?key:null,note="";
+  if(exact&&!W&&!K)note=base[2]==="ana"?"Ana renk: başka renklerin karışımıyla elde edilemez.":base[2]==="ara"?"Ara renk: iki ana rengin eşit karışımı.":"Üçüncül renk: bir ana renk + yanındaki ara renk.";
+  if(W&&!K){name+=" · açık ton";kind="açık ton";id=exact?"tint":null;note="Beyaz eklendi: rengin değeri açıldı (açık ton).";}
+  if(K&&!W){name+=" · koyu ton";kind="koyu ton";id=exact?"shade":null;note="Siyah eklendi: rengin değeri koyulaştı (koyu ton).";}
+  if(K&&W){name+=" · yumuşak ton";kind="yumuşak ton";id=null;note="Hem beyaz hem siyah: rengin doygunluğu azaldı.";}
+  if(!exact&&!note)note="Oranlar çemberdeki tam bir renge denk gelmiyor. Damla sayılarını eşitlemeyi ya da 2'ye 1 yapmayı dene.";
+  return{id,name,kind,note,wi};
+}
+inits.renk=()=>{
+  const POTS=[["R","Kırmızı"],["Y","Sarı"],["B","Mavi"],["W","Beyaz"],["K","Siyah"]];
+  const potHex={R:toHex(RYB.r),Y:toHex(RYB.y),B:toHex(RYB.b),W:"#f7f7f2",K:"#1b1b1d"};
+  let mix={R:0,Y:0,B:0,W:0,K:0},hist=[],target=null,hintStep=0,won=false;
+  $("#pots").innerHTML=POTS.map(([k,n])=>`<button class="pot" data-k="${k}" aria-label="${n} damla ekle"><span class="blob" style="background:${potHex[k]}"></span>${n}<span class="cnt" id="cnt${k}">0</span></button>`).join("");
+  // Çember
+  const svg=$("#wheel"),cx=150,cy=150,ro=140,ri=70;
+  const arc=(a0,a1,r1,r2)=>{const p=(a,r)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];const[a,b,c,d]=[p(a0,r2),p(a1,r2),p(a1,r1),p(a0,r1)];return`M${a}A${r2},${r2} 0 0 1 ${b}L${c}A${r1},${r1} 0 0 0 ${d}Z`};
+  function drawWheel(curWi,compWi){let s="";WHEEL.forEach(([k,n,t],i)=>{const a0=(i*30-105)*Math.PI/180,a1=a0+30*Math.PI/180,known=S.colors[k];const col=toHex(mixRGB(keyCounts(k)));const r1=t==="ana"?ri-14:t==="ara"?ri-4:ri+6;
+      s+=`<path d="${arc(a0+.01,a1-.01,r1,ro)}" fill="${known?col:"none"}" stroke="${known?"none":"var(--line)"}" stroke-dasharray="${known?0:4}" stroke-width="1.5"><title>${known?n:"Henüz keşfedilmedi"}</title></path>`;
+      if(!known){const am=(a0+a1)/2,rm=(r1+ro)/2;s+=`<text x="${cx+rm*Math.cos(am)}" y="${cy+rm*Math.sin(am)+5}" text-anchor="middle" font-size="15" fill="var(--muted)" font-family="var(--display)">?</text>`}
+      if(i===curWi)s+=`<path d="${arc(a0,a1,ro+2,ro+9)}" fill="var(--ink)"/>`;
+      if(i===compWi)s+=`<path d="${arc(a0,a1,ro+2,ro+9)}" fill="none" stroke="var(--coral)" stroke-width="3"><animate attributeName="opacity" values="1;.3;1" dur="1.4s" repeatCount="indefinite"/></path>`});
+    const cur=mixRGB(mix);s+=`<circle cx="${cx}" cy="${cy}" r="${ri-22}" fill="${cur?toHex(cur):"var(--surface-2)"}" stroke="var(--line)"/>`;
+    svg.innerHTML=s;
+    const found=WHEEL.filter(w=>S.colors[w[0]]).length;
+    $("#wheelStats").innerHTML=`<span class="chip ${found===12?"ok":""}">${found} / 12 renk</span><span class="chip ${S.colors.tint?"ok":""}">Açık ton</span><span class="chip ${S.colors.shade?"ok":""}">Koyu ton</span><span class="chip ${S.colors.gri?"ok":""}">Gri</span><span class="chip ${S.colors.kahve?"ok":""}">Kırık renk</span>`;
+  }
+  function warmth(rgb){const[r,g,b]=rgb,mx=Math.max(r,g,b),mn=Math.min(r,g,b);if(mx-mn<.08)return"Nötr";let h;const d=mx-mn;if(mx===r)h=((g-b)/d)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h=(h*60+360)%360;return h<75||h>330?"Sıcak renk":"Soğuk renk"}
+  function update(drip){
+    POTS.forEach(([k])=>$("#cnt"+k).textContent=mix[k]);
+    const rgb=mixRGB(mix),cl=classify(mix);
+    $("#paint").style.background=rgb?toHex(rgb):"transparent";
+    if(drip){const b=$("#bowl");b.classList.remove("mixing");void b.offsetWidth;b.classList.add("mixing")}
+    if(!cl){$("#mixName").textContent="Kaba bir damla ekle";$("#mixMeta").innerHTML="";drawWheel(-1,-1);updateTarget();return}
+    $("#mixName").textContent=cl.name;
+    const comp=cl.wi!=null&&cl.wi>=0?(cl.wi+6)%12:-1;
+    $("#mixMeta").innerHTML=`<span class="chip">${cl.kind}</span>${rgb?`<span class="chip">${warmth(rgb)}</span>`:""}${comp>=0?`<span class="chip">Tamamlayıcısı: ${WHEEL[comp][1]}</span>`:""}<span class="note" style="flex-basis:100%;text-align:center">${cl.note}</span>`;
+    if(cl.id&&!S.colors[cl.id]){S.colors[cl.id]=true;save();addXP(5);toast(`Yeni keşif: <b>${cl.id==="tint"?"Açık ton":cl.id==="shade"?"Koyu ton":cl.id==="gri"?"Gri":cl.id==="kahve"?"Kırık renk":cl.name}</b>`)}
+    if(S.colors["1:1:0"]&&S.colors["0:1:1"]&&S.colors["1:0:1"])award("renk_ara");
+    if(WHEEL.every(w=>S.colors[w[0]]))award("renk_cember");
+    if(S.colors.tint&&S.colors.shade&&S.colors.gri)award("renk_ton");
+    drawWheel(cl.wi??-1,comp);updateTarget();
+  }
+  function add(k){if(Object.values(mix).reduce((a,b)=>a+b,0)>=24){toast("Kap doldu. Boşaltıp yeniden başla.");return}mix[k]++;hist.push(k);
+    const d=document.createElement("span");d.className="falling";d.style.background=potHex[k];$(".bowl-area").appendChild(d);setTimeout(()=>d.remove(),520);
+    setTimeout(()=>update(true),reduced?0:380)}
+  $("#pots").addEventListener("click",e=>{const b=e.target.closest(".pot");if(b)add(b.dataset.k)});
+  $("#mixUndo").onclick=()=>{const k=hist.pop();if(k){mix[k]--;update()}};
+  $("#mixClear").onclick=()=>{mix={R:0,Y:0,B:0,W:0,K:0};hist=[];update()};
+  function newTarget(){const w=pick(WHEEL);const c=keyCounts(w[0]);const T={R:c.R,Y:c.Y,B:c.B,W:0,K:0};const roll=Math.random();if(roll<.35)T.W=rint(1,2);else if(roll<.55)T.K=1;if(Math.random()<.3&&!T.W&&!T.K){T.R*=2;T.Y*=2;T.B*=2;T.W=1}
+    target={T,rgb:mixRGB(T),name:classify(T).name};hintStep=0;won=false;$("#tSw").style.background=toHex(target.rgb);$("#tHint").textContent="Bu rengi tutturmaya çalış. %96 ve üstü başarı sayılır.";updateTarget()}
+  function updateTarget(){if(!target)return;const rgb=mixRGB(mix);let pct=0;if(rgb){const d=Math.hypot(rgb[0]-target.rgb[0],rgb[1]-target.rgb[1],rgb[2]-target.rgb[2])/Math.sqrt(3);pct=Math.round(clamp(1-d*2.4,0,1)*100)}
+    $("#tPct").textContent=pct+"%";$("#tBar").style.width=pct+"%";
+    const n=S.n.targets||0;$("#tCount").textContent=`${Math.min(n,5)} / 5 tutturuldu`;$("#tCount").classList.toggle("ok",n>=5);
+    if(pct>=96&&!won){won=true;const c=bump("targets");addXP(15);confetti(30);$("#tHint").innerHTML=`Tebrikler! Bu renk: <b>${target.name}</b>. Yeni hedef için düğmeye bas.`;$("#tCount").textContent=`${Math.min(c,5)} / 5 tutturuldu`;if(c>=5)award("renk_hedef")}}
+  $("#tNew").onclick=newTarget;
+  $("#tHintBtn").onclick=()=>{if(!target)return;const T=target.T,used=["R","Y","B"].filter(k=>T[k]).map(k=>({R:"kırmızı",Y:"sarı",B:"mavi"})[k]);
+    const msgs=[`İçinde ${used.length} ana renk var.`,`Kullanılan ana renkler: ${used.join(" ve ")}.`,T.W?"Biraz beyaz da eklenmiş.":T.K?"Bir damla siyah eklenmiş.":"Beyaz ya da siyah yok.",`Adı: ${target.name}.`];
+    $("#tHint").textContent=msgs.slice(0,hintStep+1).join(" ");hintStep=Math.min(hintStep+1,msgs.length-1)};
+  // başlangıç: kapta örnek karışım
+  mix={R:1,Y:1,B:0,W:0,K:0};hist=["R","Y"];newTarget();update();
+};
+
+/* ---------- Akım Dedektifi: üretken tablolar ---------- */
+function stroke(c,x,y,len,ang,w,col,a=1){c.save();c.globalAlpha=a;c.strokeStyle=col;c.lineWidth=w;c.lineCap="round";c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.cos(ang)*len,y+Math.sin(ang)*len);c.stroke();c.restore()}
+function blob(c,x,y,r,col,wob=.25,n=14){c.beginPath();for(let i=0;i<=n;i++){const a=i/n*TAU,rr=r*(1+rnd(-wob,wob));const px=x+Math.cos(a)*rr,py=y+Math.sin(a)*rr;i?c.lineTo(px,py):c.moveTo(px,py)}c.closePath();c.fillStyle=col;c.fill()}
+const GEN={
+  mondrian(c,W,H){c.fillStyle="#f3f0e6";c.fillRect(0,0,W,H);const rects=[];const split=(x,y,w,h,d)=>{if(d>4||(w<130&&h<130)||(d>1&&Math.random()<.22)){rects.push([x,y,w,h]);return}const v=w>h?true:h>w?false:Math.random()<.5;const s=(v?w:h)*rnd(.28,.72);if(v){split(x,y,s,h,d+1);split(x+s,y,w-s,h,d+1)}else{split(x,y,w,s,d+1);split(x,y+s,w,h-s,d+1)}};split(0,0,W,H,0);
+    const cols=["#d62718","#f2c714","#1b4fa0"];let used=0;shuffle(rects).forEach(r=>{let f="#f3f0e6";if(Math.random()<.3||used<2){f=cols[used%3];used++}if(Math.random()<.06)f="#1a1a1a";c.fillStyle=f;c.fillRect(...r)});c.strokeStyle="#111";c.lineWidth=11;rects.forEach(r=>c.strokeRect(...r))},
+  puantilizm(c,W,H){c.fillStyle="#f1ede2";c.fillRect(0,0,W,H);const sx=rnd(160,640),sy=rnd(70,150),hor=H*rnd(.42,.5),sh=H*rnd(.68,.75),tx=pick([rnd(80,190),rnd(610,720)]),ty=sh-160;
+    for(let i=0;i<16000;i++){const x=Math.random()*W,y=Math.random()*H;let col;const ds=Math.hypot(x-sx,y-sy);
+      if(ds<42)col=pick(["#ffd23f","#ffb703","#fff3b0","#ff9f1c"]);
+      else if(Math.hypot((x-tx)*.9,y-ty)<88)col=pick(["#2d6a4f","#40916c","#1b4332","#74c69d","#95d5b2","#d00000"]);
+      else if(Math.abs(x-tx)<11&&y>ty&&y<sh+25)col=pick(["#6f4518","#8b5e34","#3a2a1a","#3d5a80"]);
+      else if(y<hor)col=Math.random()<.13?pick(["#ffd6a5","#ffadad","#fdffb6"]):pick(["#8ecae6","#a2d2ff","#bde0fe","#cdb4db","#ffffff"]);
+      else if(y<sh)col=Math.abs(x-sx)<26+(y-hor)*.35&&Math.random()<.55?pick(["#ffd23f","#ffe8a3","#ff9f1c"]):pick(["#023e8a","#0077b6","#00b4d8","#48cae4","#5e60ce","#90e0ef"]);
+      else col=pick(["#e9c46a","#f4a261","#a7c957","#6a994e","#ffe8a3","#e76f51"]);
+      c.fillStyle=col;c.beginPath();c.arc(x,y,rnd(2.3,3.5),0,TAU);c.fill()}},
+  pop(c,W,H){const pairs=shuffle([["#ff4fa3","#ffe600"],["#00c2ff","#ff3b30"],["#ffe600","#7b2ff7"],["#ff8a00","#00d084"]]);const pw=W/2,ph=H/2,obj=pick(["can","lips","star"]);
+    pairs.forEach(([bg,fg],i)=>{const x=(i%2)*pw,y=Math.floor(i/2)*ph;c.fillStyle=bg;c.fillRect(x,y,pw,ph);c.fillStyle="rgba(0,0,0,.16)";for(let yy=y+6,row=0;yy<y+ph;yy+=12,row++)for(let xx=x+6+(row%2)*6;xx<x+pw;xx+=12){c.beginPath();c.arc(xx,yy,2.7,0,TAU);c.fill()}
+      const X=x+pw/2,Y=y+ph/2;c.lineWidth=6;c.strokeStyle="#111";c.lineJoin="round";
+      if(obj==="can"){c.fillStyle=fg;c.fillRect(X-55,Y-80,110,160);c.strokeRect(X-55,Y-80,110,160);c.fillStyle="#fff";c.fillRect(X-55,Y-20,110,50);c.strokeRect(X-55,Y-20,110,50);c.fillStyle="#d62718";c.fillRect(X-55,Y-80,110,50);c.strokeRect(X-55,Y-80,110,50);c.beginPath();c.ellipse(X,Y-80,55,13,0,0,TAU);c.fillStyle="#ddd";c.fill();c.stroke();c.fillStyle="#111";c.font="bold 18px Arial";c.textAlign="center";c.fillText("ÇORBA",X,Y+12)}
+      else if(obj==="lips"){c.fillStyle=fg;c.beginPath();c.moveTo(X-95,Y);c.bezierCurveTo(X-60,Y-55,X-20,Y-45,X,Y-25);c.bezierCurveTo(X+20,Y-45,X+60,Y-55,X+95,Y);c.bezierCurveTo(X+50,Y+60,X-50,Y+60,X-95,Y);c.fill();c.stroke();c.beginPath();c.moveTo(X-95,Y);c.quadraticCurveTo(X,Y+12,X+95,Y);c.stroke();c.fillStyle="#fff";c.beginPath();c.ellipse(X+30,Y+25,16,6,-.2,0,TAU);c.fill()}
+      else{c.fillStyle=fg;c.beginPath();for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,r=k%2?40:95;c.lineTo(X+Math.cos(a)*r,Y+Math.sin(a)*r)}c.closePath();c.fill();c.stroke()}
+      c.strokeRect(x+3,y+3,pw-6,ph-6)});
+    const bx=rnd(130,W-130),by=rnd(90,H-90);c.fillStyle="#fff";c.strokeStyle="#111";c.lineWidth=5;c.beginPath();for(let k=0;k<24;k++){const a=k*TAU/24,r=k%2?52:78;c.lineTo(bx+Math.cos(a)*r*1.3,by+Math.sin(a)*r*.8)}c.closePath();c.fill();c.stroke();c.fillStyle="#d62718";c.font="900 44px Impact, Arial Black, sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText(pick(["POP!","VAY!","BAM!"]),bx,by+2)},
+  kubizm(c,W,H){const P=["#8d6e4a","#b08d57","#5b4a36","#c9b28a","#6b705c","#3f3a32","#d8c7a3","#a3907a","#4f5d4a"];c.fillStyle="#b39b76";c.fillRect(0,0,W,H);
+    for(let i=0;i<85;i++){const cx=rnd(0,W),cy=rnd(0,H),n=rint(3,5),r=rnd(40,160),a0=rnd(0,TAU);c.beginPath();for(let k=0;k<n;k++){const a=a0+k*TAU/n+rnd(-.3,.3);c.lineTo(cx+Math.cos(a)*r*rnd(.5,1),cy+Math.sin(a)*r*rnd(.5,1))}c.closePath();c.globalAlpha=rnd(.55,.9);c.fillStyle=pick(P);c.fill();c.globalAlpha=1;c.strokeStyle="rgba(30,25,18,.65)";c.lineWidth=rnd(1,3);c.stroke();
+      if(Math.random()<.35){c.save();c.clip();c.strokeStyle="rgba(30,25,18,.35)";c.lineWidth=1.2;for(let h=-r;h<r;h+=7){c.beginPath();c.moveTo(cx+h-r,cy-r);c.lineTo(cx+h+r,cy+r);c.stroke()}c.restore()}}
+    const gx=W*rnd(.35,.65),gy=H*.55;for(let k=0;k<5;k++){c.save();const rx=rnd(0,W-260),ry=rnd(0,H-220);c.beginPath();c.rect(rx,ry,rnd(200,360),rnd(180,320));c.clip();c.translate(rnd(-30,30),rnd(-30,30));c.strokeStyle="#2a241c";c.lineWidth=4;c.beginPath();c.ellipse(gx,gy+50,95,85,0,0,TAU);c.stroke();c.beginPath();c.ellipse(gx,gy-60,70,62,0,0,TAU);c.stroke();c.fillStyle="#2a241c";c.beginPath();c.arc(gx,gy-10,26,0,TAU);c.fill();c.restore()}
+    c.strokeStyle="#ece0c4";c.lineWidth=1.5;for(let s=-3;s<=3;s++){c.beginPath();c.moveTo(gx+s*6,gy-260);c.lineTo(gx+s*6,gy+120);c.stroke()}
+    c.save();c.translate(rnd(80,W-200),rnd(60,H-60));c.rotate(rnd(-.3,.3));c.fillStyle="#2a241c";c.font="700 46px Georgia,serif";c.fillText("JOU",0,0);c.restore()},
+  pollock(c,W,H){c.fillStyle="#e6d9bd";c.fillRect(0,0,W,H);const cols=["#111","#111","#111","#f7f5ee","#8a8a8a","#c8a24a","#5a3d2b","#2f4f6f"];
+    for(let i=0;i<240;i++){c.strokeStyle=pick(cols);c.lineWidth=rnd(.6,5.5);c.globalAlpha=rnd(.6,.95);c.lineCap="round";c.beginPath();let x=rnd(-50,W+50),y=rnd(-50,H+50);c.moveTo(x,y);for(let k=0;k<rint(4,14);k++){const nx=x+rnd(-160,160),ny=y+rnd(-120,120);c.quadraticCurveTo(x+rnd(-90,90),y+rnd(-90,90),nx,ny);x=nx;y=ny}c.stroke()}
+    for(let i=0;i<700;i++){c.globalAlpha=rnd(.6,1);c.fillStyle=pick(cols);c.beginPath();c.arc(rnd(0,W),rnd(0,H),rnd(.6,4.5),0,TAU);c.fill()}c.globalAlpha=1},
+  opart(c,W,H){c.fillStyle="#fff";c.fillRect(0,0,W,H);if(Math.random()<.5){const n=52,band=H/n,ph=rnd(0,TAU),f=rnd(.012,.02);const yv=(i,x)=>i*band+(14+12*Math.sin(x*.006+ph))*Math.sin(x*f+i*.12);c.fillStyle="#111";for(let i=-2;i<n+2;i+=2){c.beginPath();for(let x=0;x<=W;x+=6)c.lineTo(x,yv(i,x));for(let x=W;x>=0;x-=6)c.lineTo(x,yv(i+1,x));c.closePath();c.fill()}}
+    else{const cols=24,rows=17,cw=W/cols,ch=H/rows,bx=rnd(W*.35,W*.65),by=rnd(H*.35,H*.65),R=rnd(170,240);const map=(x,y)=>{const dx=x-bx,dy=y-by,d=Math.hypot(dx,dy);if(d>=R)return[x,y];const k=1+.55*Math.cos(d/R*Math.PI/2)**2*(1-d/R)*2.2;return[bx+dx/k*1.05+dx*.0,by+dy/k*1.05]};const m2=(x,y)=>{const dx=x-bx,dy=y-by,d=Math.hypot(dx,dy);if(d>=R||d===0)return[x,y];const t=d/R,s=Math.sin(t*Math.PI/2)/t;return[bx+dx*s,by+dy*s]};
+      for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){const q=[m2(i*cw,j*ch),m2((i+1)*cw,j*ch),m2((i+1)*cw,(j+1)*ch),m2(i*cw,(j+1)*ch)];c.beginPath();q.forEach((p,k)=>k?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fillStyle=(i+j)%2?"#111":"#f5f5f5";c.fill()}void map}},
+  empresyonizm(c,W,H){const hor=H*rnd(.44,.52),sx=rnd(260,560),sy=hor-rnd(60,120);const sky=["#7f9bab","#9fb4bf","#b8b9b0","#c7a98f","#a3aab5"],sea=["#5f7f8c","#46646f","#8aa2a8","#3e5b66","#6f8f97"];c.fillStyle="#8fa5ad";c.fillRect(0,0,W,H);
+    for(let i=0;i<5200;i++){const x=rnd(-10,W),y=rnd(-10,H+10);const col=y<hor?(y>hor-90&&Math.random()<.4?pick(["#d8a98a","#e1b48f","#c79a8b"]):pick(sky)):pick(sea);stroke(c,x,y,rnd(10,24),rnd(-.25,.25)+(y<hor?rnd(-.4,.4):0),rnd(4,7),col,rnd(.55,.85))}
+    for(let i=0;i<10;i++)stroke(c,rnd(40,300),hor-rnd(10,170),rnd(60,170),-Math.PI/2+rnd(-.05,.05),rnd(2,4),"#6c7c86",.35);
+    c.fillStyle="#ff6a13";c.beginPath();c.arc(sx,sy,rnd(18,26),0,TAU);c.fill();
+    for(let i=0;i<34;i++)stroke(c,sx+rnd(-26,22),hor+12+i*rnd(5,9),rnd(14,30),rnd(-.1,.1),rnd(4,7),pick(["#ff6a13","#ff8c3a","#f5a05a"]),.9);
+    [[rnd(140,260),hor+150,1.3],[rnd(380,520),hor+80,.85],[rnd(560,700),hor+45,.55]].forEach(([x,y,s])=>{c.fillStyle="#22313a";c.beginPath();c.moveTo(x-40*s,y);c.quadraticCurveTo(x,y+22*s,x+40*s,y);c.lineTo(x+30*s,y+6*s);c.lineTo(x-30*s,y+6*s);c.closePath();c.fill();c.fillRect(x-4*s,y-30*s,6*s,30*s);c.beginPath();c.arc(x-1*s,y-34*s,5*s,0,TAU);c.fill()})},
+  fovizm(c,W,H){const sky=pick([["#c6e03a","#ff8c1a"],["#2ed1b2","#ffd400"],["#ff6fb5","#ffd400"]]);let g=c.createLinearGradient(0,0,0,H*.5);g.addColorStop(0,sky[0]);g.addColorStop(1,sky[1]);c.fillStyle=g;c.fillRect(0,0,W,H);
+    const hills=[["#7c3aed",H*.42],["#3a5bff",H*.5],["#ff3d7f",H*.6],["#ff5e00",H*.72]];hills.forEach(([col,y])=>{c.beginPath();c.moveTo(0,H);c.lineTo(0,y);for(let x=0;x<=W;x+=40)c.lineTo(x,y+Math.sin(x*.008+rnd(0,1))*rnd(20,40));c.lineTo(W,H);c.closePath();c.fillStyle=col;c.fill();c.strokeStyle="#1b1b4f";c.lineWidth=5;c.stroke()});
+    const tx=rnd(160,640);c.strokeStyle="#1d4cff";c.lineWidth=22;c.lineCap="round";c.beginPath();c.moveTo(tx,H*.95);c.quadraticCurveTo(tx+20,H*.6,tx-10,H*.38);c.stroke();["#e01e37","#ff9e00","#00b36b","#e01e37"].forEach((col,i)=>blob(c,tx+rnd(-80,80),H*.3+rnd(-50,40),rnd(55,85),col,.18));
+    c.fillStyle="#ffe14d";c.fillRect(tx>W/2?120:560,H*.56,120,80);c.fillStyle="#00a6ff";c.beginPath();const hx=tx>W/2?120:560;c.moveTo(hx-12,H*.56);c.lineTo(hx+60,H*.47);c.lineTo(hx+132,H*.56);c.fill();
+    const pal=["#e01e37","#ff9e00","#1d4cff","#00b36b","#7c3aed","#ffd400"];for(let i=0;i<700;i++)stroke(c,rnd(0,W),rnd(0,H),rnd(10,26),rnd(-1,1),rnd(4,8),pick(pal),.28)},
+  rothko(c,W,H){const sets=[["#5a1a1a","#c2421f","#e58a2c","#3a0f12"],["#251c3a","#5b2a6e","#c25b8a","#120c22"],["#7a3b12","#e3a33a","#b8461f","#3d1a08"],["#163a3a","#2f7a6e","#9cc9a8","#0b1f1f"]];const[bg,a,b,d]=pick(sets);c.fillStyle=bg;c.fillRect(0,0,W,H);
+    const bands=Math.random()<.5?[[a,.07,.52],[b,.6,.93]]:[[a,.06,.35],[d,.4,.55],[b,.6,.94]];bands.forEach(([col,y0,y1])=>{for(let k=0;k<26;k++){c.globalAlpha=.07;c.fillStyle=col;const ins=k*1.6;c.fillRect(W*.1+ins-20+rnd(-3,3),H*y0+ins-12,W*.8-2*ins+40,H*(y1-y0)-2*ins+24)}c.globalAlpha=.85;c.fillRect(W*.12,H*y0+10,W*.76,H*(y1-y0)-20)});c.globalAlpha=1;
+    for(let i=0;i<900;i++)stroke(c,rnd(W*.1,W*.9),rnd(0,H),rnd(20,60),rnd(-.1,.1),rnd(2,5),"rgba(255,255,255,.04)")},
+  surrealizm(c,W,H){const hor=H*.62;let g=c.createLinearGradient(0,0,0,hor);g.addColorStop(0,"#1f5aa6");g.addColorStop(.7,"#9ec1de");g.addColorStop(1,"#f2c28b");c.fillStyle=g;c.fillRect(0,0,W,hor);g=c.createLinearGradient(0,hor,0,H);g.addColorStop(0,"#d6a568");g.addColorStop(1,"#7a4a22");c.fillStyle=g;c.fillRect(0,hor,W,H-hor);
+    c.fillStyle="#b9844e";c.beginPath();c.moveTo(W*.7,hor);c.lineTo(W*.78,hor-70);c.lineTo(W*.9,hor-60);c.lineTo(W,hor-90);c.lineTo(W,hor);c.fill();
+    const bx=rnd(90,180),by=H*.7,bw=230,bh=70;c.fillStyle="rgba(60,30,10,.45)";c.beginPath();c.moveTo(bx+bw,by+bh);c.lineTo(bx+bw+260,by+bh+30);c.lineTo(bx+260,by+bh+30);c.lineTo(bx,by+bh);c.fill();c.fillStyle="#6b4424";c.fillRect(bx,by,bw,bh);c.fillStyle="#8c5d33";c.fillRect(bx,by-14,bw,14);
+    const cx=bx+bw-30;c.fillStyle="#e9e2c3";c.strokeStyle="#b8902e";c.lineWidth=6;c.beginPath();c.moveTo(cx-110,by-14);c.bezierCurveTo(cx-100,by-60,cx+10,by-60,cx+30,by-14);c.bezierCurveTo(cx+55,by+10,cx+50,by+80,cx+30,by+110);c.bezierCurveTo(cx+10,by+130,cx-15,by+90,cx-5,by+40);c.bezierCurveTo(cx-10,by+10,cx-60,by,cx-110,by-14);c.closePath();c.fill();c.stroke();c.strokeStyle="#333";c.lineWidth=3;c.beginPath();c.moveTo(cx-40,by-30);c.lineTo(cx-60,by-42);c.moveTo(cx-40,by-30);c.lineTo(cx+5,by+20);c.stroke();for(let k=0;k<8;k++){c.fillStyle="#333";c.fillRect(cx-90+k*16,by-34+Math.sin(k)*6,3,8)}
+    const tx=rnd(W*.55,W*.75);c.strokeStyle="#3b2412";c.lineWidth=12;c.lineCap="round";c.beginPath();c.moveTo(tx,hor+40);c.lineTo(tx-10,hor-120);c.lineTo(tx-90,hor-170);c.stroke();c.lineWidth=6;c.beginPath();c.moveTo(tx-10,hor-120);c.lineTo(tx+50,hor-180);c.stroke();
+    c.fillStyle="#e9e2c3";c.strokeStyle="#b8902e";c.lineWidth=4;c.beginPath();c.moveTo(tx-90,hor-170);c.bezierCurveTo(tx-130,hor-170,tx-120,hor-110,tx-95,hor-80);c.bezierCurveTo(tx-80,hor-110,tx-60,hor-160,tx-90,hor-170);c.fill();c.stroke();
+    const ax=rnd(W*.3,W*.6),ay=rnd(70,160);c.fillStyle="rgba(40,40,60,.25)";c.beginPath();c.ellipse(ax+40,hor+20,40,8,0,0,TAU);c.fill();c.fillStyle="#3f9b3a";c.beginPath();c.arc(ax,ay,38,0,TAU);c.fill();c.fillStyle="#2c6e28";c.beginPath();c.ellipse(ax+8,ay-42,14,6,-.5,0,TAU);c.fill();c.fillStyle="rgba(255,255,255,.35)";c.beginPath();c.arc(ax-12,ay-12,10,0,TAU);c.fill()},
+  minyatur(c,W,H){c.fillStyle="#1f3f8f";c.fillRect(0,0,W,H);c.strokeStyle="#d9b45a";c.lineWidth=3;c.strokeRect(14,14,W-28,H-28);c.lineWidth=1.5;c.strokeRect(24,24,W-48,H-48);
+    const x0=34,y0=34,w=W-68,h=H-68;c.save();c.beginPath();c.rect(x0,y0,w,h);c.clip();c.fillStyle="#d9b45a";c.fillRect(x0,y0,w,h);
+    c.strokeStyle="rgba(140,100,30,.5)";c.lineWidth=2;for(let k=0;k<5;k++){const cx=rnd(x0+40,x0+w-40),cy=rnd(y0+20,y0+90);c.beginPath();for(let t=0;t<14;t+=.2)c.lineTo(cx+Math.cos(t)*t*2.4,cy+Math.sin(t)*t*1.4);c.stroke()}
+    const hills=["#c9a2c8","#9fc3a0","#e3b7a0","#b7c9e8","#d9c48a","#8fb59a"];const N=5;for(let i=0;i<N;i++){const y=y0+h*.22+i*h*.17;const col=hills[(i+rint(0,5))%hills.length];c.fillStyle=col;c.beginPath();c.moveTo(x0,y0+h);c.lineTo(x0,y+30);for(let x=x0;x<=x0+w;x+=w/6)c.quadraticCurveTo(x+w/12,y-rnd(10,40),x+w/6,y+rnd(10,30));c.lineTo(x0+w,y0+h);c.closePath();c.fill();c.strokeStyle="rgba(60,40,20,.35)";c.lineWidth=1.5;c.stroke();
+      for(let k=0;k<10;k++){const gx=rnd(x0,x0+w),gy=y+rnd(25,60);c.strokeStyle="#4d7a3a";c.lineWidth=1.4;for(let s=-2;s<=2;s++){c.beginPath();c.moveTo(gx,gy);c.lineTo(gx+s*3,gy-7);c.stroke()}}
+      for(let k=0;k<rint(1,3);k++){const tx=rnd(x0+30,x0+w-30),ty=y+rnd(10,30);c.fillStyle="#244d2c";c.beginPath();c.ellipse(tx,ty-26,9,30,0,0,TAU);c.fill();c.fillStyle="#5a3a1a";c.fillRect(tx-2,ty,4,8)}
+      for(let k=0;k<rint(1,3);k++){const fx=rnd(x0+40,x0+w-40),fy=y+rnd(30,60);const robe=pick(["#c0392b","#1f5aa6","#2e7d4a","#e67e22","#7d3c98"]);c.fillStyle=robe;c.beginPath();c.moveTo(fx-9,fy+20);c.lineTo(fx-6,fy);c.lineTo(fx+6,fy);c.lineTo(fx+9,fy+20);c.fill();c.fillStyle="#f1d3b3";c.beginPath();c.arc(fx,fy-5,5,0,TAU);c.fill();c.fillStyle="#fff";c.beginPath();c.ellipse(fx,fy-10,7,5,0,0,TAU);c.fill()}}
+    const tx=rnd(x0+w*.55,x0+w*.8),ty=y0+h*.48;c.fillStyle="#c0392b";c.beginPath();c.moveTo(tx-40,ty+30);c.lineTo(tx,ty-15);c.lineTo(tx+40,ty+30);c.closePath();c.fill();c.fillStyle="#f6e7c1";c.fillRect(tx-10,ty+8,20,22);
+    c.restore();const bx=x0+rint(20,w-260);c.fillStyle="#f3e6c4";c.fillRect(bx,y0+10,230,58);c.strokeStyle="#8a6a2a";c.strokeRect(bx,y0+10,230,58);c.strokeStyle="#2b2b2b";c.lineWidth=2;for(let r=0;r<3;r++){c.beginPath();for(let x=bx+14;x<bx+216;x+=4)c.lineTo(x,y0+26+r*15+Math.sin(x*.4+r)*2.5);c.stroke()}}
+};
+const MOVES={
+  mondrian:{name:"De Stijl (Neoplastisizm)",years:"1917–1931",artists:"Piet Mondrian, Theo van Doesburg",desc:"Resmi en saf haline indirger: yalnızca yatay ve dikey siyah çizgiler, ana renkler ve beyaz.",clues:["Yalnızca dik açılar ve düz çizgiler var.","Renkler sadece ana renkler: kırmızı, sarı, mavi.","Alanlar kalın siyah çizgilerle ayrılmış."]},
+  puantilizm:{name:"Puantilizm (Noktacılık)",years:"1886 sonrası",artists:"Georges Seurat, Paul Signac",desc:"Renkler paletin üstünde karıştırılmaz; saf renkli küçük noktalar yan yana konur, göz onları uzaktan karıştırır. Buna optik karışım denir.",clues:["Her şey küçük noktalardan oluşuyor.","Yakından bakınca renkler ayrı ayrı görünüyor.","Uzaktan bakınca bir manzara beliriyor."]},
+  pop:{name:"Pop Art",years:"1950'ler–1960'lar",artists:"Andy Warhol, Roy Lichtenstein",desc:"Reklamları, çizgi romanları ve gündelik tüketim nesnelerini sanata taşır. Tekrar, düz parlak renkler ve baskı noktaları kullanılır.",clues:["Aynı nesne farklı renklerle tekrar ediyor.","Çizgi romandaki gibi baskı noktaları var.","Gündelik bir nesne ya da çizgi roman yazısı kullanılmış."]},
+  kubizm:{name:"Kübizm",years:"1907–1920'ler",artists:"Pablo Picasso, Georges Braque",desc:"Nesneyi aynı anda birçok açıdan gösterir ve geometrik parçalara böler. Analitik kübizmde kahve, gri ve toprak tonları baskındır.",clues:["Görüntü geometrik parçalara bölünmüş.","Aynı nesne farklı açılardan üst üste görünüyor.","Toprak tonları ve gazete harfleri var."]},
+  pollock:{name:"Soyut Dışavurumculuk (Aksiyon Resmi)",years:"1940'lar–1950'ler",artists:"Jackson Pollock, Lee Krasner",desc:"Tuval yere serilir, boya damlatılır ve sıçratılır. Resim, sanatçının bedeninin hareketinin izidir; bir konu ya da figür yoktur.",clues:["Hiçbir figür veya nesne yok.","Boya damlatılmış ve sıçratılmış gibi.","Çizgiler tüm yüzeye eşit dağılmış."]},
+  opart:{name:"Op Art (Optik Sanat)",years:"1960'lar",artists:"Victor Vasarely, Bridget Riley",desc:"Göz yanılsamalarıyla durağan bir yüzeyi hareket ediyormuş ya da şişiyormuş gibi gösterir. Çoğunlukla siyah-beyaz, keskin geometrik desenler kullanır.",clues:["Bakınca resim titreşiyor ya da şişiyor gibi.","Siyah-beyaz, keskin kenarlı desen.","Tekrarlanan çizgi veya kareler bükülmüş."]},
+  empresyonizm:{name:"Empresyonizm (İzlenimcilik)",years:"1870'ler",artists:"Claude Monet, Berthe Morisot, Pierre-Auguste Renoir",desc:"Işığın anlık etkisini yakalamak için açık havada, hızlı ve kısa fırça vuruşlarıyla çalışılır. Akımın adı Monet'nin “İzlenim, Gün Doğumu” tablosundan gelir.",clues:["Kısa, görünür fırça vuruşları var.","Sisli bir sabah ışığı ve sudaki yansıma.","Ayrıntı yerine anlık izlenim verilmiş."]},
+  fovizm:{name:"Fovizm",years:"1905–1908",artists:"Henri Matisse, André Derain",desc:"Renkler doğadaki gibi değil, duyguya göre seçilir: ağaç mavi, tepe pembe olabilir. Adı Fransızca “les fauves” (vahşi hayvanlar) sözünden gelir.",clues:["Renkler gerçekçi değil: mavi gövde, pembe tepe.","Çok parlak, saf renkler yan yana.","Kalın konturlar ve serbest fırça."]},
+  rothko:{name:"Renk Alanı Resmi",years:"1950'ler",artists:"Mark Rothko, Barnett Newman",desc:"Büyük ve kenarları yumuşak renk blokları izleyicide derin bir duygu uyandırmayı hedefler. Soyut Dışavurumculuğun sakin koludur.",clues:["Yalnızca birkaç büyük renk dikdörtgeni var.","Kenarlar bulanık, sınırlar yumuşak.","Figür yok; renk duygusu ön planda."]},
+  surrealizm:{name:"Sürrealizm (Gerçeküstücülük)",years:"1924 sonrası",artists:"Salvador Dalí, René Magritte, Max Ernst",desc:"Rüyaların ve bilinçaltının mantıksız dünyasını gerçekçi bir teknikle resmeder. Dalí'nin eriyen saatleri en ünlü örnektir.",clues:["Saat eriyor: gerçekte imkânsız bir durum.","Havada duran bir nesne var.","Uçsuz bucaksız, rüya gibi ıssız bir manzara."]},
+  minyatur:{name:"Osmanlı Minyatürü",years:"15.–18. yüzyıl",artists:"Matrakçı Nasuh, Nakkaş Osman, Levnî",desc:"Kitapları süslemek için yapılan küçük resimlerdir. Batı perspektifi kullanılmaz: uzaktaki şeyler küçülmez, sayfada yukarıya yerleşir. Düz renkler, altın yaldız ve kuşbakışı görünüm vardır.",clues:["Uzaktaki figürler küçülmemiş, yukarıya yerleştirilmiş.","Altın yaldızlı gökyüzü ve sayfa çerçevesi.","Yazı için ayrılmış bir kutu var."]}
+};
+inits.dedektif=()=>{
+  const cv=$("#detCv"),ctx=cv.getContext("2d"),keys=Object.keys(MOVES);let cur=null,last=null,answered=false,usedHint=false,no=0;
+  const st={ok:S.n.detOk||0,streak:0,best:S.n.detBest||0};
+  const sc=()=>{$("#dOk").textContent=st.ok;$("#dStreak").textContent=st.streak;$("#dBest").textContent=st.best};
+  function next(){do{cur=pick(keys)}while(cur===last);last=cur;no++;answered=false;usedHint=false;ctx.save();GEN[cur](ctx,cv.width,cv.height);ctx.restore();
+    const opts=shuffle([cur,...shuffle(keys.filter(k=>k!==cur)).slice(0,3)]);
+    $("#dOpts").innerHTML=opts.map(k=>`<button class="opt" data-k="${k}">${MOVES[k].name}</button>`).join("");
+    $("#plaque").innerHTML=`<b>Eser No. ${no}</b>Sanatçı: bilinmiyor · Akım: ???`;
+    $("#dReveal").hidden=true;$("#dHintText").hidden=true;$("#dNext").hidden=true;$("#dHint").hidden=false;sc()}
+  $("#dOpts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b||answered)return;answered=true;const ok=b.dataset.k===cur;const M=MOVES[cur];
+    $$(".opt",$("#dOpts")).forEach(x=>{x.disabled=true;if(x.dataset.k===cur)x.classList.add("right");else if(x===b)x.classList.add("wrong")});
+    if(ok){st.ok++;st.streak++;st.best=Math.max(st.best,st.streak);S.n.detOk=st.ok;S.n.detBest=st.best;save();addXP(usedHint?5:10);if(st.ok>=10)award("det_10");if(st.streak>=5)award("det_seri")}else st.streak=0;
+    $("#plaque").innerHTML=`<b>${M.name}</b>${M.artists} · ${M.years}`;
+    $("#dReveal").innerHTML=`<span class="chip ${ok?"ok":""}">${ok?"Doğru tespit!":"Bu sefer olmadı"}</span><h3>${M.name}</h3><p class="note">${M.years} · Öncüleri: ${M.artists}</p><p>${M.desc}</p><p class="eyebrow" style="margin-top:4px">Eserdeki ipuçları</p><ul class="facts">${M.clues.map(c=>`<li>${c}</li>`).join("")}</ul>`;
+    $("#dReveal").hidden=false;$("#dNext").hidden=false;$("#dHint").hidden=true;$("#dHintText").hidden=true;sc()});
+  $("#dHint").onclick=()=>{usedHint=true;$("#dHintText").hidden=false;$("#dHintText").textContent="İpucu: "+MOVES[cur].clues[0]};
+  $("#dNext").onclick=next;next();
+};
+
+/* ---------- Müze Gecesi ---------- */
+const QUIZ=[
+  ["Aşağıdakilerden hangisi ana renklerin tamamıdır?",["Kırmızı, sarı, mavi","Turuncu, yeşil, mor","Kırmızı, yeşil, mavi","Siyah, beyaz, gri"],0,"Ana renkler başka renklerin karışımıyla elde edilemez."],
+  ["Sarı ile mavi eşit miktarda karışırsa hangi ara renk oluşur?",["Mor","Turuncu","Yeşil","Kahverengi"],2,"Sarı + mavi = yeşil."],
+  ["Mavinin tamamlayıcı (zıt) rengi hangisidir?",["Yeşil","Turuncu","Mor","Kırmızı"],1,"Renk çemberinde maviyle karşı karşıya turuncu durur."],
+  ["Bir resimdeki açıklık-koyuluk farkına ne ad verilir?",["Doku","Değer","Ritim","Form"],1,"Değer, bir rengin ya da tonun ne kadar açık veya koyu olduğudur."],
+  ["Bir yüzeyin dokunulduğunda ya da görüldüğünde hissettirdiği pürüzlü, yumuşak gibi özelliğe ne denir?",["Doku","Çizgi","Biçim","Mekân"],0,"Doku gerçek (dokunsal) ya da görsel olabilir."],
+  ["Resimde göze ilk çarpan, öne çıkarılan bölge hangi tasarım ilkesiyle ilgilidir?",["Ritim","Birlik","Vurgu","Oran"],2,"Vurgu (egemenlik), bakışı belli bir noktaya toplar."],
+  ["Bir öğenin düzenli aralıklarla tekrar edilmesi hangi ilkeyi oluşturur?",["Denge","Ritim","Zıtlık","Çeşitlilik"],1,"Ritim, tekrarla oluşan görsel harekettir."],
+  ["Tek nokta perspektifte derinliğe giden tüm çizgilerin birleştiği noktaya ne denir?",["Odak noktası","Kaçış noktası","Merkez nokta","Bakış noktası"],1,"Kaçış noktası her zaman ufuk çizgisinin üzerindedir."],
+  ["Perspektifte ufuk çizgisi neyi gösterir?",["Gökyüzünün sınırını","Resmin ortasını","Bakan kişinin göz hizasını","Zeminin bittiği yeri"],2,"Ufuk çizgisi göz hizasıdır; göz yükselirse ufuk da yükselir."],
+  ["Ebru sanatı UNESCO Somut Olmayan Kültürel Miras listesine hangi yıl girdi?",["2004","2010","2014","2020"],2,"Türk ebru sanatı 2014'te listeye alındı."],
+  ["Ebruda boyaların batmadan suyun yüzeyinde açılmasını sağlayan madde hangisidir?",["Tutkal","Öd (safra)","Zeytinyağı","Tuz"],1,"Boyalara damlatılan öd, yüzey gerilimini değiştirir."],
+  ["Ebru teknesindeki suyu koyulaştırmak için hangi bitkiden elde edilen kitre kullanılır?",["Geven","Lavanta","Kekik","Isırgan"],0,"Kitre, geven bitkisinin zamkıdır."],
+  ["16. yüzyıl İznik çinilerinde kullanılan ünlü kabarık kırmızının adı nedir?",["Kiremit kırmızısı","Mercan kırmızısı","Kök kırmızısı","Lale kırmızısı"],1,"Mercan kırmızısı, İznik'in en parlak döneminin simgesidir."],
+  ["El yazması kitapları süsleyen küçük boyutlu resim sanatına ne denir?",["Tezhip","Minyatür","Hat","Kat'ı"],1,"Minyatür, kitap resmidir."],
+  ["Kitap sayfalarını altın yaldız ve boyayla süsleme sanatına ne denir?",["Tezhip","Ebru","Çini","Kakma"],0,"Tezhip, “altınlamak” anlamına gelir."],
+  ["Hat sanatı nedir?",["Ahşap oyma sanatı","Güzel yazı sanatı","Kumaş boyama sanatı","Taş işleme sanatı"],1,"Hat, harflerin estetik kurallarla yazılmasıdır."],
+  ["Şehirleri kuşbakışı gösteren minyatürleriyle tanınan, aynı zamanda matematikçi olan Osmanlı sanatçısı kimdir?",["Levnî","Nakkaş Osman","Matrakçı Nasuh","Mimar Sinan"],2,"Matrakçı Nasuh'un topografik minyatürleri benzersizdir."],
+  ["“Kaplumbağa Terbiyecisi” tablosunun ressamı kimdir?",["Şeker Ahmet Paşa","Osman Hamdi Bey","Hoca Ali Rıza","Fikret Mualla"],1,"Tablo bugün İstanbul'daki Pera Müzesi'ndedir."],
+  ["Osman Hamdi Bey'in kurduğu, bugünkü Mimar Sinan Güzel Sanatlar Üniversitesi'nin temeli olan okul hangisidir?",["Darülfünun","Sanayi-i Nefise Mektebi","Mekteb-i Harbiye","Enderun"],1,"Sanayi-i Nefise Mektebi 1882'de kuruldu."],
+  ["Mona Lisa tablosu hangi müzede sergilenmektedir?",["British Museum","Prado","Louvre","Uffizi"],2,"Leonardo da Vinci'nin eseri Paris'teki Louvre'dadır."],
+  ["Picasso'nun savaşın dehşetini anlatan büyük, siyah-beyaz tablosu hangisidir?",["Guernica","Avignonlu Kızlar","Yaşlı Gitarist","Ağlayan Kadın"],0,"Guernica, 1937'de bombalanan bir kasabayı anlatır."],
+  ["Van Gogh'un “Yıldızlı Gece” tablosu hangi akıma yakındır?",["Kübizm","Post-Empresyonizm","Pop Art","Minimalizm"],1,"Van Gogh, Post-Empresyonizmin önde gelen ressamıdır."],
+  ["Aşağıdakilerden hangisi sıcak renklerden oluşur?",["Mavi, yeşil, mor","Kırmızı, turuncu, sarı","Gri, siyah, beyaz","Mavi, turuncu, yeşil"],1,"Sıcak renkler güneşi ve ateşi çağrıştırır."],
+  ["Üç boyutlu, hacmi olan biçime ne ad verilir?",["Şekil","Form","Çizgi","Leke"],1,"Şekil iki boyutludur; form ise derinlik ve hacim taşır."],
+  ["Kabartmayı heykelden ayıran temel özellik nedir?",["Sadece taştan yapılması","Bir yüzeye bağlı olması","Renkli olması","Küçük olması"],1,"Kabartma bir zeminden yükselir; heykelin etrafında dolaşılabilir."],
+  ["Kolaj tekniği nedir?",["Boyayı suyla inceltmek","Farklı malzemeleri yüzeye yapıştırarak kompozisyon oluşturmak","Taşı yontmak","Noktalarla resim yapmak"],1,"Kolajı Picasso ve Braque sanata taşıdı."],
+  ["Resimde yatay çizgiler genellikle hangi duyguyu verir?",["Hareket ve heyecan","Durgunluk ve huzur","Öfke","Yükseklik"],1,"Yatay çizgiler yatan bir insanı, sakin bir ufku çağrıştırır."],
+  ["Asimetrik dengede ne olur?",["İki taraf ayna gibi aynıdır","Farklı öğeler görsel ağırlıkça dengelenir","Öğeler merkezden dışa yayılır","Denge yoktur"],1,"Örneğin büyük açık bir şekli küçük koyu bir şekille dengeleyebilirsin."]
+];
+inits.muze=()=>{
+  const box=$("#quiz");let qs,i,score,t0,timer,jok,wrongs,locked;
+  function intro(){box.innerHTML=`<div class="eyebrow">Gece vardiyası</div><div class="q">Müzenin ışıkları söndü. Hazır mısın?</div><p class="note">10 soru · her soru 20 saniye · doğru cevap 10 puan + kalan süre bonusu. Jokerler: <b>Yarı yarıya</b> ve <b>+10 saniye</b>. ${S.n.muzeBest?`En yüksek puanın: <b>${S.n.muzeBest}</b>`:""}</p><div class="row"><button class="btn primary" id="qStart">Nöbete başla</button></div>`;$("#qStart").onclick=start}
+  function start(){qs=shuffle(QUIZ).slice(0,10).map(q=>{const order=shuffle([0,1,2,3]);return{q:q[0],a:order.map(k=>q[1][k]),c:order.indexOf(q[2]),exp:q[3]}});i=0;score=0;jok={half:true,time:true};wrongs=[];show()}
+  function show(){locked=false;const q=qs[i];box.innerHTML=`<div class="quiz-top"><span>Soru ${i+1} / 10</span><span>Puan: <b class="kbd" id="qScore">${score}</b></span></div><div class="timer"><i id="qBar"></i></div><div class="q">${q.q}</div><div class="opts" id="qOpts">${q.a.map((a,k)=>`<button class="opt" data-k="${k}">${a}</button>`).join("")}</div><div class="row"><button class="btn" id="jHalf" ${jok.half?"":"disabled"}>Yarı yarıya</button><button class="btn" id="jTime" ${jok.time?"":"disabled"}>+10 saniye</button><span class="note" id="qMsg" style="flex:1"></span><button class="btn primary" id="qNext" hidden>${i<9?"Sonraki soru":"Sonucu gör"}</button></div>`;
+    let limit=20000;t0=performance.now();clearInterval(timer);timer=setInterval(()=>{const left=limit-(performance.now()-t0);$("#qBar").style.width=clamp(left/limit*100,0,100)+"%";if(left<=0)answer(-1)},100);
+    $("#jTime").onclick=()=>{jok.time=false;$("#jTime").disabled=true;limit+=10000};
+    $("#jHalf").onclick=()=>{jok.half=false;$("#jHalf").disabled=true;shuffle([0,1,2,3].filter(k=>k!==q.c)).slice(0,2).forEach(k=>{const b=$(`#qOpts [data-k="${k}"]`);b.disabled=true;b.style.opacity=.35})};
+    $("#qOpts").onclick=e=>{const b=e.target.closest(".opt");if(b&&!b.disabled)answer(+b.dataset.k)};
+    $("#qNext").onclick=()=>{i++;i<10?show():end()};
+    answer.limit=()=>limit}
+  function answer(k){if(locked)return;locked=true;clearInterval(timer);const q=qs[i];const left=Math.max(0,answer.limit()-(performance.now()-t0));
+    $$("#qOpts .opt").forEach(b=>{b.disabled=true;const kk=+b.dataset.k;if(kk===q.c)b.classList.add("right");else if(kk===k)b.classList.add("wrong")});
+    if(k===q.c){const pts=10+Math.round(left/1000);score+=pts;$("#qMsg").innerHTML=`<b style="color:var(--ok)">Doğru! +${pts}</b> · ${q.exp}`}else{wrongs.push(q);$("#qMsg").innerHTML=`<b style="color:var(--bad)">${k<0?"Süre doldu.":"Yanlış."}</b> ${q.exp}`}
+    $("#qScore").textContent=score;$("#qNext").hidden=false;$("#qNext").focus()}
+  function end(){const ok=10-wrongs.length;addXP(ok*3);if(score>(S.n.muzeBest||0)){S.n.muzeBest=score;save()}if(ok>=8)award("muze_8");
+    const title=ok>=9?"Efsanevi bekçi":ok>=7?"Uyanık bekçi":ok>=5?"Uykulu bekçi":"Bekçi uyuyakaldı";
+    box.innerHTML=`<div class="eyebrow">Sabah oldu</div><div class="q">${title}: ${ok} / 10 doğru, ${score} puan</div>${wrongs.length?`<p class="note">Tekrar göz at:</p><ul class="facts">${wrongs.map(w=>`<li><span><b>${w.q}</b><br>${w.a[w.c]}. ${w.exp}</span></li>`).join("")}</ul>`:`<p>Hiç hata yok. Müze sana emanet.</p>`}<div class="row"><button class="btn primary" id="qAgain">Yeni gece</button></div>`;$("#qAgain").onclick=start;if(ok>=8)confetti(60)}
+  leaves.muze=()=>{clearInterval(timer);intro()};
+  intro();
+};
+
+/* ---------- Kompozisyon Terazisi ---------- */
+inits.denge=()=>{
+  const cv=$("#dgCv"),c=cv.getContext("2d"),W=cv.width,H=cv.height,bc=$("#beamCv"),b=bc.getContext("2d");
+  const COLS=[["Kobalt","#1F4BB0"],["Mercan","#CF3E28"],["Safran","#E3A21A"],["Turkuaz","#13A3A0"],["Is karası","#1d1d22"],["Açık gri","#c9ccd3"],["Lila","#b9a7e0"]];
+  let col=COLS[0][1],sel=null,drag=null,guide="center",angle=0;
+  let shapes=[{t:"square",x:250,y:300,s:170,col:"#1F4BB0"},{t:"circle",x:640,y:260,s:80,col:"#E3A21A"},{t:"triangle",x:720,y:420,s:70,col:"#c9ccd3"}];
+  $("#dgColors").innerHTML=COLS.map(([n,h],i)=>`<button class="sw" style="background:${h}" title="${n}" aria-label="${n}" aria-pressed="${i===0}" data-c="${h}"></button>`).join("");
+  segment($("#dgColors"),btn=>{col=btn.dataset.c;if(sel){sel.col=col;draw()}});
+  segment($("#dgGuides"),btn=>{guide=btn.dataset.g;draw()});
+  const sizeIn=bindRange("dgSize",v=>{if(sel){sel.s=v;draw()}});
+  const hexRgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+  function weight(sh){const[r,g,bb]=hexRgb(sh.col),mx=Math.max(r,g,bb),mn=Math.min(r,g,bb),L=(mx+mn)/2,sat=mx===mn?0:(mx-mn)/(1-Math.abs(2*L-1));const area=sh.t==="circle"?Math.PI*(sh.s/2)**2:sh.t==="square"?sh.s*sh.s:sh.s*sh.s*.433;return area*(.55+(1-L)*1.1+sat*.45)}
+  function path(sh){c.beginPath();const{x,y,s}=sh;if(sh.t==="circle")c.arc(x,y,s/2,0,TAU);else if(sh.t==="square")c.rect(x-s/2,y-s/2,s,s);else{c.moveTo(x,y-s*.577);c.lineTo(x+s/2,y+s*.289);c.lineTo(x-s/2,y+s*.289);c.closePath()}}
+  function hit(x,y){for(let i=shapes.length-1;i>=0;i--){path(shapes[i]);if(c.isPointInPath(x,y))return shapes[i]}return null}
+  function com(){let sw=0,sx=0,sy=0;shapes.forEach(s=>{const w=weight(s);sw+=w;sx+=w*s.x;sy+=w*s.y});return sw?{x:sx/sw,y:sy/sw,w:sw}:null}
+  const thirds=[[W/3,H/3],[2*W/3,H/3],[W/3,2*H/3],[2*W/3,2*H/3]];
+  function isSym(){if(shapes.length<2)return false;return shapes.every(a=>shapes.some(o=>o.t===a.t&&o.col===a.col&&Math.abs(o.s-a.s)<14&&Math.abs(o.x-(W-a.x))<26&&Math.abs(o.y-a.y)<26))}
+  function checks(){const m=com(),sym=isSym();const left=shapes.filter(s=>s.x<W/2-20),right=shapes.filter(s=>s.x>W/2+20);
+    const balanced=m&&Math.abs(m.x-W/2)<W*.03;
+    const asym=balanced&&!sym&&left.length&&right.length&&(left.length!==right.length||Math.abs(Math.max(...left.map(s=>s.s))-Math.max(...right.map(s=>s.s)))>30);
+    const reds=shapes.filter(s=>s.col==="#CF3E28");const third=reds.length===1&&thirds.some(([tx,ty])=>Math.hypot(reds[0].x-tx,reds[0].y-ty)<28)&&shapes.length>=3;
+    return{sym:sym&&balanced,asym:!!asym,third}}
+  const TASKS=[["sym","denge_sim","Simetrik denge","Orta eksenin iki yanı ayna gibi aynı olsun. İpucu: “Ayna kopyasını ekle”."],["asym","denge_asim","Asimetrik denge","Farklı boyda ve sayıda şekillerle teraziyi dengele."],["third","denge_uc","Üçler kuralı ve vurgu","En az 3 şekil kullan; tek bir mercan kırmızısı şekli üçler kuralı kesişimine koy."]];
+  function draw(){c.fillStyle="#faf8f3";c.fillRect(0,0,W,H);c.save();c.setLineDash([6,8]);c.strokeStyle="rgba(40,50,80,.35)";c.lineWidth=1.5;
+    if(guide==="center"){c.beginPath();c.moveTo(W/2,0);c.lineTo(W/2,H);c.stroke()}
+    if(guide==="thirds"){c.beginPath();[W/3,2*W/3].forEach(x=>{c.moveTo(x,0);c.lineTo(x,H)});[H/3,2*H/3].forEach(y=>{c.moveTo(0,y);c.lineTo(W,y)});c.stroke();c.setLineDash([]);thirds.forEach(([x,y])=>{c.beginPath();c.arc(x,y,7,0,TAU);c.strokeStyle="rgba(40,50,80,.5)";c.stroke()})}
+    c.restore();
+    shapes.forEach(s=>{path(s);c.fillStyle=s.col;c.fill();if(s===sel){c.save();c.setLineDash([7,5]);c.strokeStyle="#111";c.lineWidth=2.5;c.stroke();c.restore()}});
+    const m=com();if(m){c.strokeStyle="#CF3E28";c.fillStyle="#CF3E28";c.lineWidth=2;c.beginPath();c.arc(m.x,m.y,9,0,TAU);c.stroke();c.beginPath();c.arc(m.x,m.y,3.5,0,TAU);c.fill();c.beginPath();c.moveTo(m.x-16,m.y);c.lineTo(m.x+16,m.y);c.moveTo(m.x,m.y-16);c.lineTo(m.x,m.y+16);c.stroke()}
+    const ch=checks();$("#dgTasks").innerHTML=TASKS.map(([k,id,n,d])=>`<li><span><b>${n}</b><small>${d}</small></span><span class="chip ${ch[k]?"ok":""}">${ch[k]?"Şu an tamam":S.stamps[id]?"Kazanıldı":"Henüz değil"}</span></li>`).join("");
+    TASKS.forEach(([k,id])=>{if(ch[k])award(id)});
+  }
+  function drawBeam(){const BW=bc.width,BH=bc.height,m=com();const target=m?clamp((m.x-W/2)/(W/2)*30,-18,18):0;angle+=(target-angle)*.15;
+    b.clearRect(0,0,BW,BH);const st=getComputedStyle(document.documentElement);const ink=st.getPropertyValue("--ink").trim()||"#111",muted=st.getPropertyValue("--muted").trim()||"#666",okc=st.getPropertyValue("--ok").trim();
+    const cx=BW/2,cy=70;b.fillStyle=muted;b.beginPath();b.moveTo(cx,cy);b.lineTo(cx-26,cy+56);b.lineTo(cx+26,cy+56);b.closePath();b.fill();
+    b.save();b.translate(cx,cy);b.rotate(angle*Math.PI/180);b.fillStyle=ink;b.fillRect(-340,-5,680,10);
+    let lw=0,rw=0;shapes.forEach(s=>{const w=weight(s);s.x<W/2?lw+=w*(W/2-s.x):rw+=w*(s.x-W/2)});const tot=lw+rw||1;
+    [[-310,lw/tot],[310,rw/tot]].forEach(([x,f])=>{const sz=12+f*40;b.fillStyle=f>.55?"#CF3E28":"#1F4BB0";b.fillRect(x-sz/2,-5-sz,sz,sz)});b.restore();
+    const bal=Math.abs(angle)<1.2;b.fillStyle=bal?okc:muted;b.font="600 15px Lexend, sans-serif";b.textAlign="center";b.fillText(bal?"Dengede":angle<0?"Sol taraf ağır basıyor":"Sağ taraf ağır basıyor",cx,BH-10)}
+  cv.addEventListener("pointerdown",e=>{const[x,y]=cpos(cv,e);sel=hit(x,y);if(sel){cv.setPointerCapture(e.pointerId);drag={dx:x-sel.x,dy:y-sel.y};shapes=shapes.filter(s=>s!==sel).concat(sel);sizeIn.value=sel.s;$("#dgSizeO").textContent=sel.s}draw()});
+  cv.addEventListener("pointermove",e=>{if(!drag||!sel)return;const[x,y]=cpos(cv,e);sel.x=clamp(x-drag.dx,0,W);sel.y=clamp(y-drag.dy,0,H);draw()});
+  const up=()=>drag=null;cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+  $$("[data-add]").forEach(btn=>btn.onclick=()=>{const s={t:btn.dataset.add,x:W/2+rnd(-200,200),y:H/2+rnd(-120,120),s:+sizeIn.value,col};shapes.push(s);sel=s;draw()});
+  $("#dgDel").onclick=()=>{if(sel){shapes=shapes.filter(s=>s!==sel);sel=null;draw()}else toast("Önce silmek istediğin şekle tıkla.")};
+  $("#dgMirror").onclick=()=>{if(!sel){toast("Önce bir şekil seç.");return}const m={...sel,x:W-sel.x};shapes.push(m);sel=m;draw()};
+  $("#dgClear").onclick=()=>{shapes=[];sel=null;draw()};
+  document.addEventListener("keydown",e=>{if(current==="denge"&&sel&&(e.key==="Delete"||e.key==="Backspace")&&!/input|textarea/i.test(document.activeElement.tagName)){shapes=shapes.filter(s=>s!==sel);sel=null;draw()}});
+  draw();ticks.denge=drawBeam;
+};
+
+/* ---------- Çini Aynası ---------- */
+inits.cini=()=>{
+  const cv=$("#ciniCv"),c=cv.getContext("2d"),ov=$("#ciniOv"),o=ov.getContext("2d"),W=cv.width,CX=W/2,CY=W/2;
+  const COLS=[["Kobalt mavisi","#1f3f9a"],["Turkuaz","#1ba3a6"],["Mercan kırmızısı","#c8322b"],["Zümrüt","#2e7d4a"],["Kontur siyahı","#1d1d24"],["Sır beyazı","#f6f3ea"]];
+  let col=COLS[0][1],n=8,mirror=true,size=8,mode="firca",strokes=[],cur=null;
+  $("#cnColors").innerHTML=COLS.map(([nm,h],i)=>`<button class="sw" style="background:${h}" title="${nm}" aria-label="${nm}" aria-pressed="${i===0}" data-c="${h}"></button>`).join("");
+  segment($("#cnColors"),b=>col=b.dataset.c);segment($("#cnMode"),b=>mode=b.dataset.m);segment($("#cnMirror"),b=>{mirror=b.dataset.v==="1";guides()});
+  bindRange("cnN",v=>{n=v;guides()});bindRange("cnSize",v=>size=v);
+  function xforms(st){const out=[];for(let k=0;k<st.n;k++){const a=k*TAU/st.n;out.push({a,f:1});if(st.mirror)out.push({a,f:-1})}return out}
+  function apply(x,y,t){const dx=x-CX,dy=(y-CY)*t.f,ca=Math.cos(t.a),sa=Math.sin(t.a);return[CX+dx*ca-dy*sa,CY+dx*sa+dy*ca]}
+  const MOTIF={
+    lale(s,f){c.beginPath();c.moveTo(0,0);c.bezierCurveTo(-s*.35,-s*.3,-s*.25,-s*.85,0,-s);c.bezierCurveTo(s*.25,-s*.85,s*.35,-s*.3,0,0);c.fill();c.stroke();[-1,1].forEach(d=>{c.beginPath();c.moveTo(0,-s*.05);c.bezierCurveTo(d*s*.55,-s*.1,d*s*.6,-s*.6,d*s*.42,-s*.92);c.bezierCurveTo(d*s*.3,-s*.6,d*s*.15,-s*.35,0,-s*.05);c.fill();c.stroke()});c.beginPath();c.moveTo(0,0);c.lineTo(0,s*.45);c.strokeStyle="#2e7d4a";c.lineWidth=Math.max(2,s*.06);c.stroke()},
+    karanfil(s){c.beginPath();c.moveTo(0,s*.45);c.lineTo(0,0);c.save();c.strokeStyle="#2e7d4a";c.lineWidth=Math.max(2,s*.06);c.stroke();c.restore();c.beginPath();c.moveTo(-s*.14,0);c.lineTo(-s*.2,-s*.3);c.lineTo(s*.2,-s*.3);c.lineTo(s*.14,0);c.closePath();c.fill();c.stroke();for(let k=-3;k<=3;k++){const a=-Math.PI/2+k*.28;c.beginPath();c.ellipse(Math.cos(a)*s*.5,-s*.3+Math.sin(a)*s*.5+s*.3,s*.13,s*.2,a+Math.PI/2,0,TAU);c.fill();c.stroke()}},
+    hancer(s){c.beginPath();c.moveTo(0,s*.3);c.bezierCurveTo(s*.5,-s*.1,s*.25,-s*.7,0,-s);c.bezierCurveTo(-s*.05,-s*.6,-s*.38,-s*.1,0,s*.3);c.fill();c.stroke();c.beginPath();c.moveTo(0,s*.25);c.quadraticCurveTo(s*.15,-s*.3,0,-s*.9);c.stroke()},
+    cintemani(s){[[0,-s*.62],[-s*.2,-s*.3],[s*.2,-s*.3]].forEach(([x,y])=>{c.beginPath();c.arc(x,y,s*.16,0,TAU);c.fill();c.stroke()});[0,1].forEach(r=>{c.beginPath();for(let x=-s*.4;x<=s*.4;x+=2)c.lineTo(x,-s*.02+r*s*.16+Math.sin(x/s*12)*s*.04);c.stroke()})}
+  };
+  function drawStroke(st,from=0){const T=xforms(st);c.lineCap="round";c.lineJoin="round";
+    if(st.mode==="firca"){c.strokeStyle=st.col;c.lineWidth=st.size;T.forEach(t=>{c.beginPath();const P=st.pts;const s0=Math.max(0,from-1);for(let i=s0;i<P.length;i++){const[x,y]=apply(P[i][0],P[i][1],t);i===s0?c.moveTo(x,y):c.lineTo(x,y)}if(P.length===1){const[x,y]=apply(P[0][0],P[0][1],t);c.lineTo(x+.1,y)}c.stroke()})}
+    else{const s=st.size*6;T.forEach(t=>{const[x,y]=apply(st.x,st.y,t);const ang=Math.atan2(y-CY,x-CX)+Math.PI/2;c.save();c.translate(x,y);c.rotate(ang);if(t.f<0)c.scale(-1,1);c.fillStyle=st.col;c.strokeStyle="#1d1d24";c.lineWidth=Math.max(1.5,s*.04);MOTIF[st.mode](s);c.restore()})}}
+  function bg(){c.fillStyle="#f6f3ea";c.fillRect(0,0,W,W);const g=c.createRadialGradient(CX,CY,W*.2,CX,CY,W*.75);g.addColorStop(0,"rgba(255,255,255,0)");g.addColorStop(1,"rgba(120,100,60,.12)");c.fillStyle=g;c.fillRect(0,0,W,W)}
+  function redraw(){bg();strokes.forEach(s=>drawStroke(s));$("#cnCount").textContent=`${strokes.length} dokunuş`}
+  function guides(){o.clearRect(0,0,W,W);o.strokeStyle="rgba(31,63,154,.22)";o.lineWidth=1;o.setLineDash([4,6]);const k=mirror?n*2:n;for(let i=0;i<k;i++){const a=i*TAU/k;o.beginPath();o.moveTo(CX,CY);o.lineTo(CX+Math.cos(a)*W,CY+Math.sin(a)*W);o.stroke()}[.2,.4].forEach(r=>{o.beginPath();o.arc(CX,CY,W*r,0,TAU);o.stroke()})}
+  cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);const[x,y]=cpos(cv,e);const base={col,size,n,mirror,mode};
+    if(mode==="firca"){cur={...base,pts:[[x,y]]};drawStroke(cur)}else{const st={...base,x,y};strokes.push(st);drawStroke(st);after()}});
+  cv.addEventListener("pointermove",e=>{if(!cur)return;const[x,y]=cpos(cv,e);const L=cur.pts[cur.pts.length-1];if(Math.hypot(x-L[0],y-L[1])<2)return;cur.pts.push([x,y]);drawStroke(cur,cur.pts.length-1)});
+  const up=()=>{if(cur){strokes.push(cur);cur=null;after()}};cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+  function after(){$("#cnCount").textContent=`${strokes.length} dokunuş`;if(strokes.length>=25&&strokes.filter(s=>s.n>=4).length>=20)award("cini")}
+  $("#cnUndo").onclick=()=>{strokes.pop();redraw()};
+  $("#cnClear").onclick=()=>{strokes=[];redraw()};
+  $("#cnSave").onclick=()=>{if(strokes.length<3){toast("Biraz daha çiz, sonra galeriye as.");return}addToGallery(cv,"Çini")};
+  function sample(){strokes=[];const ring=(r,m,cl,sz,nn)=>strokes.push({col:cl,size:sz,n:nn,mirror:true,mode:m,x:CX+r,y:CY});
+    strokes.push({col:"#1f3f9a",size:14,n:12,mirror:true,mode:"firca",pts:Array.from({length:40},(_,i)=>{const a=i/39*Math.PI/12;return[CX+Math.cos(a)*300,CY+Math.sin(a)*300]})});
+    strokes.push({col:"#1ba3a6",size:6,n:12,mirror:true,mode:"firca",pts:Array.from({length:30},(_,i)=>{const a=i/29*Math.PI/12;return[CX+Math.cos(a)*(250+Math.sin(i/29*Math.PI)*30),CY+Math.sin(a)*(250+Math.sin(i/29*Math.PI)*30)]})});
+    ring(190,"lale","#c8322b",9,8);ring(110,"hancer","#1ba3a6",6,8);ring(60,"cintemani","#1f3f9a",4,6);
+    strokes.push({col:"#c8322b",size:5,n:8,mirror:true,mode:"karanfil",x:CX+Math.cos(Math.PI/8)*270,y:CY+Math.sin(Math.PI/8)*270});
+    strokes.push({col:"#1f3f9a",size:22,n:1,mirror:false,mode:"firca",pts:[[CX,CY]]});redraw()}
+  $("#cnSample").onclick=sample;sample();guides();
+};
+
+/* ---------- Perspektif ---------- */
+inits.perspektif=()=>{
+  const cv=$("#pCv"),c=cv.getContext("2d"),W=cv.width,H=cv.height;
+  let vp={x:W/2,y:220},depth=.35,showG=true,boxes=[],act=null;
+  const PAL=["#CF3E28","#1F4BB0","#13A3A0","#E3A21A","#7d5fc4","#2e7d4a"];
+  bindRange("pDepth",v=>{depth=v/100;draw()},v=>v+"%");
+  segment($("#pGuides"),b=>{showG=b.dataset.v==="1";draw()});
+  const shade=(hex,f)=>{const v=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));return`rgb(${v.map(x=>Math.round(f>0?x+(255-x)*f:x*(1+f))).join(",")})`};
+  function boxFaces(bx){const{x,y,w,h}=bx,F=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]],B=F.map(([px,py])=>[px+(vp.x-px)*depth,py+(vp.y-py)*depth]);return{F,B}}
+  function poly(P,fill,stroke){c.beginPath();P.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fillStyle=fill;c.fill();c.strokeStyle=stroke;c.lineWidth=1.6;c.stroke()}
+  function draw(){let g=c.createLinearGradient(0,0,0,vp.y);g.addColorStop(0,"#9cc3e8");g.addColorStop(1,"#e4eef7");c.fillStyle=g;c.fillRect(0,0,W,vp.y);g=c.createLinearGradient(0,vp.y,0,H);g.addColorStop(0,"#ddd0b4");g.addColorStop(1,"#b59d72");c.fillStyle=g;c.fillRect(0,vp.y,W,H-vp.y);
+    if(showG){c.save();c.strokeStyle="rgba(60,60,90,.16)";c.lineWidth=1;for(let i=-10;i<=20;i++){c.beginPath();c.moveTo(vp.x,vp.y);c.lineTo(i*W/10,H);c.stroke()}c.restore()}
+    c.strokeStyle="#33405f";c.lineWidth=2;c.beginPath();c.moveTo(0,vp.y);c.lineTo(W,vp.y);c.stroke();c.fillStyle="#33405f";c.font="600 13px Lexend, sans-serif";c.fillText("UFUK ÇİZGİSİ (göz hizası)",12,vp.y-8);
+    const sorted=boxes.slice().sort((a,b)=>{const da=Math.hypot(a.x+a.w/2-vp.x,a.y+a.h/2-vp.y),db=Math.hypot(b.x+b.w/2-vp.x,b.y+b.h/2-vp.y);return da-db});
+    sorted.forEach(bx=>{const{F,B}=boxFaces(bx);
+      if(showG){c.save();c.setLineDash([5,6]);c.strokeStyle="rgba(207,62,40,.55)";c.lineWidth=1.2;F.forEach(p=>{c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(vp.x,vp.y);c.stroke()});c.restore()}
+      const st="#1b2233";
+      if(F[0][1]>vp.y)poly([F[0],F[1],B[1],B[0]],shade(bx.col,.35),st);
+      if(F[2][1]<vp.y)poly([F[3],F[2],B[2],B[3]],shade(bx.col,-.45),st);
+      if(F[0][0]>vp.x)poly([F[0],F[3],B[3],B[0]],shade(bx.col,-.25),st);
+      if(F[1][0]<vp.x)poly([F[1],F[2],B[2],B[1]],shade(bx.col,-.15),st);
+      poly(F,bx.col,st)});
+    if(act&&act.type==="new"){c.save();c.setLineDash([6,4]);c.strokeStyle="#1b2233";c.strokeRect(act.x0,act.y0,act.x1-act.x0,act.y1-act.y0);c.restore()}
+    c.fillStyle="#F2BE4B";c.strokeStyle="#1b2233";c.lineWidth=2.5;c.beginPath();c.arc(vp.x,vp.y,11,0,TAU);c.fill();c.stroke();c.fillStyle="#1b2233";c.fillText("Kaçış noktası",vp.x+16,vp.y+22);
+    const above=boxes.some(b=>b.y+b.h<vp.y),below=boxes.some(b=>b.y>vp.y);
+    const lastB=boxes[boxes.length-1];let tip="";if(lastB){tip=lastB.y>vp.y?"Son kutu ufkun altında: üst yüzünü görüyorsun.":lastB.y+lastB.h<vp.y?"Son kutu ufkun üstünde: alt yüzünü görüyorsun.":"Son kutu ufuk çizgisini kesiyor: ne üstünü ne altını görürsün."}
+    $("#pLive").textContent=`Sahnede ${boxes.length} kutu var. ${tip} ${boxes.length>=3&&!(above&&below)?"Görev için ufkun hem üstüne hem altına kutu koy.":""}`;
+    if(boxes.length>=3&&above&&below)award("persp")}
+  function hitBox(x,y){for(let i=boxes.length-1;i>=0;i--){const b=boxes[i];if(x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h)return b}return null}
+  cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);const[x,y]=cpos(cv,e);if(Math.hypot(x-vp.x,y-vp.y)<22){act={type:"vp"};return}const b=hitBox(x,y);if(b){act={type:"move",b,dx:x-b.x,dy:y-b.y};return}act={type:"new",x0:x,y0:y,x1:x,y1:y}});
+  cv.addEventListener("pointermove",e=>{const[x,y]=cpos(cv,e);if(!act){cv.style.cursor=Math.hypot(x-vp.x,y-vp.y)<22?"grab":hitBox(x,y)?"move":"crosshair";return}
+    if(act.type==="vp"){vp.x=clamp(x,20,W-20);vp.y=clamp(y,40,H-40)}else if(act.type==="move"){act.b.x=x-act.dx;act.b.y=y-act.dy}else{act.x1=x;act.y1=y}draw()});
+  const up=()=>{if(act&&act.type==="new"){const w=Math.abs(act.x1-act.x0),h=Math.abs(act.y1-act.y0);if(w>14&&h>14)boxes.push({x:Math.min(act.x0,act.x1),y:Math.min(act.y0,act.y1),w,h,col:PAL[boxes.length%PAL.length]})}act=null;draw()};
+  cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+  $("#pStreet").onclick=()=>{vp={x:W/2,y:230};boxes=[];const L=[[20,60,150,330],[190,130,90,190],[600,100,110,240],[730,40,160,360]];L.forEach(([x,y,w,h],i)=>boxes.push({x,y,w,h,col:PAL[i%PAL.length]}));boxes.push({x:380,y:430,w:140,h:60,col:"#E3A21A"});boxes.push({x:405,y:40,w:90,h:50,col:"#7d5fc4"});draw()};
+  $("#pUndo").onclick=()=>{boxes.pop();draw()};$("#pClear").onclick=()=>{boxes=[];draw()};
+  boxes=[{x:120,y:330,w:160,h:110,col:"#CF3E28"},{x:600,y:70,w:130,h:90,col:"#1F4BB0"}];draw();
+};
+
+/* ---------- İlham Zarı ---------- */
+const REELS=[
+  ["Konu",["eski bir bisiklet","rüyanda gördüğün bir şehir","bir kedinin hayali","yağmurdan korkan bir bulut","100 yıl sonra okulun","en sevdiğin yemek, bir canavar olarak","bir ağacın iç dünyası","bir büyüğünün elleri","pencereden görünen manzara","denizin altındaki kütüphane","robot bir kuş","bir ayakkabının yolculuğu","bir saniyelik mutluluk","zamanın kendisi","mahallendeki en eski bina","kayıp bir eşyanın hikâyesi"]],
+  ["Kısıt",["yalnızca soğuk renkler","yalnızca üç renk","kalemi hiç kaldırmadan tek çizgiyle","sadece geometrik şekillerle","yalnızca noktalarla","kâğıdı baş aşağı çevirerek","sadece siyah-beyaz ve değer farkıyla","yalnızca tamamlayıcı renk çiftleriyle","gözlerin kapalı başla, sonra tamamla","en az üç farklı doku göstererek","diğer elinle","yalnızca sıcak renkler"]],
+  ["Teknik",["kolaj (dergi parçaları)","karakalem","sulu boya","pastel boya","keçeli kalemle tarama","yaprak baskısı","mozaik (yırtılmış renkli kâğıt)","kazıma resim","parmak boyasıyla","tek nokta perspektifle","puantilizm (noktacılık)","buruşturulmuş kâğıt baskısı"]],
+  ["Hedef ilke",["vurgu","ritim","zıtlık","denge","hareket","birlik","oran-orantı","çeşitlilik"]]
+];
+const ODD=["Mavi renk bir ses olsaydı nasıl bir ses çıkarırdı? Sesi çiz.","Hiç görmediğin bir hayvanı iki hayvanı birleştirerek tasarla.","Mutluluğu yalnızca çizgilerle anlat, hiç şekil kullanma.","Bir eşyanın gölgesini çiz, ama gölge başka bir şeye dönüşsün.","En sevdiğin şarkıyı renklere dönüştür.","Bir yüzü yalnızca meyve ve sebzelerle oluştur, tıpkı Arcimboldo gibi.","Sınıfını bir kuşun gözünden, tepeden çiz; minyatür ustaları gibi.","Adının ilk harfini bir binaya dönüştür.","Sıradan bir nesneyi dev boyutta, bir şehrin ortasına yerleştir.","Kokusunu sevdiğin bir şeyi soyut bir resimle anlat.","Bir haritayı duygularınla çiz: mutluluk tepesi, merak ormanı…","Bir sandalyeyi beş farklı akımın gözüyle çiz.","Yalnızca parmak izlerinden bir orman yap.","Yarın sabahki gökyüzünü bugünden tahmin et ve çiz."];
+inits.zar=()=>{
+  const vals=REELS.map(r=>pick(r[1])),locks=REELS.map(()=>false);let left=0,timerId=null,minutes=10,started=false;
+  $("#reels").innerHTML=REELS.map((r,i)=>`<div class="reel" id="reel${i}"><span class="lab-t">${r[0]}</span><button class="lock" data-i="${i}" aria-pressed="false">Kilitle</button><div class="val" id="rv${i}">${vals[i]}</div></div>`).join("");
+  $("#reels").addEventListener("click",e=>{const b=e.target.closest(".lock");if(!b)return;const i=+b.dataset.i;locks[i]=!locks[i];b.setAttribute("aria-pressed",locks[i]);b.textContent=locks[i]?"Kilitli":"Kilitle"});
+  const text=()=>{$("#zText").innerHTML=`<b>${vals[0]}</b> konulu bir çalışma yap. Kuralın: <b>${vals[1]}</b>. Tekniğin: <b>${vals[2]}</b>. Kompozisyonunda özellikle <b>${vals[3]}</b> ilkesini öne çıkar.`};
+  function roll(){REELS.forEach((r,i)=>{if(locks[i])return;const el=$("#reel"+i),v=$("#rv"+i);el.classList.add("spinning");let n=0;const total=reduced?1:10+i*5;const iv=setInterval(()=>{v.textContent=pick(r[1]);if(++n>=total){clearInterval(iv);vals[i]=pick(r[1].filter(x=>x!==vals[i]));v.textContent=vals[i];el.classList.remove("spinning");text()}},70)})}
+  const fmt=s=>`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
+  const resetClock=()=>{clearInterval(timerId);started=false;left=minutes*60;$("#zClock").textContent=fmt(left);$("#zStart").textContent="Süreyi başlat"};
+  segment($("#zDur"),b=>{minutes=+b.dataset.m;resetClock()});
+  $("#zStart").onclick=()=>{if(started){clearInterval(timerId);started=false;$("#zStart").textContent="Devam et";return}started=true;$("#zStart").textContent="Duraklat";timerId=setInterval(()=>{left--;$("#zClock").textContent=fmt(Math.max(0,left));if(left<=0){clearInterval(timerId);started=false;toast("Süre doldu! Çalışmanı sınıfla paylaş.");$("#zStart").textContent="Süreyi başlat"}},1000)};
+  $("#zDone").onclick=()=>{const k=bump("zarDone");addXP(30);confetti(40);toast("Harika! Bir meydan okumayı daha bitirdin.");award("zar_1");if(k>=3)award("zar_3");resetClock();roll()};
+  $("#zRoll").onclick=roll;
+  const odd=()=>$("#zOdd").textContent=pick(ODD.filter(x=>x!==$("#zOdd").textContent));$("#zOddNext").onclick=odd;
+  text();odd();resetClock();
+};
+
+/* ---------- Pasaport ---------- */
+function renderPassport(){
+  const li=lvIndex(S.xp),cur=LEVELS[li],nx=LEVELS[li+1];const pct=nx?Math.round((S.xp-cur[0])/(nx[0]-cur[0])*100):100;
+  const n=Object.keys(S.stamps).length;
+  $("#idCard").innerHTML=`<small>SANATÇI PASAPORTU · No. ${String(1000+n*37+S.xp).padStart(5,"0")}</small><div class="lv">${cur[1]}</div><div class="bar"><i style="width:${pct}%"></i></div><small>${S.xp} puan${nx?` · ${nx[1]} seviyesine ${nx[0]-S.xp} puan kaldı`:" · En yüksek seviye"}</small><small>${n} damga · ${GALLERY.length} eser · ${WHEEL.filter(w=>S.colors[w[0]]).length}/12 renk</small>`;
+  $("#stampCount").textContent=`${n} / ${STAMPS.length}`;
+  $("#stamps").innerHTML=STAMPS.map((s,i)=>{const got=S.stamps[s.id];const rot=((i*37)%17)-8;return`<div class="stamp ${got?"":"locked"}"><div class="ring" style="transform:rotate(${rot}deg)">${s.ab}</div><b>${s.name}</b><small>${got?new Date(got).toLocaleDateString("tr-TR"):s.desc}</small></div>`}).join("");
+  $("#gallery").innerHTML=GALLERY.length?GALLERY.map(g=>`<figure><img src="${g.img}" alt="${g.title} çalışması"><figcaption><span>${g.title}</span><span>${g.d}</span></figcaption></figure>`).join(""):`<div class="empty" style="grid-column:1/-1">Galerin henüz boş. Ebru Teknesi'nde ya da Çini Aynası'nda bir eser yap ve “Galeriye as” düğmesine bas.</div>`;
+}
+$("#resetAsk").onclick=()=>{$("#resetAsk").hidden=true;$("#resetYes").hidden=false;$("#resetNo").hidden=false};
+$("#resetNo").onclick=()=>{$("#resetAsk").hidden=false;$("#resetYes").hidden=true;$("#resetNo").hidden=true};
+$("#resetYes").onclick=()=>{S.xp=0;S.stamps={};S.colors={};S.n={};GALLERY=[];save();store.set("gallery",[]);renderXP();renderPassport();$("#resetNo").onclick();toast("Pasaport sıfırlandı.")};
+
+renderXP();renderHome();go(location.hash.slice(1)||"home");requestAnimationFrame(loop);
+</script>
+
+</body>
+</html>
