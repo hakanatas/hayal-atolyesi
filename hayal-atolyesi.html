@@ -193,6 +193,47 @@ input[type=range]{width:100%;accent-color:var(--cobalt)}
 .challenge{font-size:17px;background:var(--surface-2);border-radius:14px;padding:16px 18px;line-height:1.5}
 .clock{font-family:var(--display);font-size:clamp(48px,9vw,88px);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em;text-align:center;line-height:1}
 
+/* Takım oyunları (akıllı tahta) */
+.wrap.wide{max-width:1720px}
+.big{min-height:60px;padding:12px 26px;font-size:19px;border-radius:14px;touch-action:manipulation}
+.board{display:flex;flex-direction:column;gap:14px;--t0:#1F4BB0;--t1:#B8352A}
+.teambar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:stretch}
+.team{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 18px;border-radius:14px;color:#fff;opacity:.45;font-size:18px;font-weight:600}
+.team.on{opacity:1;box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--saffron)}
+.team.t0{background:var(--t0)}.team.t1{background:var(--t1)}
+.team b{font-family:var(--display);font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
+.teambar.solo{grid-template-columns:minmax(0,1fr) auto}
+.tb-mid{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:104px;font-size:13px;color:var(--muted)}
+.tb-mid b{font-family:var(--display);font-size:36px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.tb-mid b.low{color:var(--bad)}
+.setup{max-width:860px;margin:0 auto;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,36px);display:flex;flex-direction:column;gap:18px;font-size:17px}
+.setup h3{font-size:clamp(26px,3.4vw,40px)}
+.setup ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
+.setup .seg button{min-height:52px;font-size:17px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;width:min(100%,calc((100vh - 410px)*2.9));margin:0 auto}
+@media (max-width:760px){.pair{grid-template-columns:minmax(0,1fr);width:100%}}
+.pair .frame{padding:clamp(6px,.9vw,14px)}
+.pair canvas{cursor:pointer;touch-action:manipulation}
+.foot{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 18px;display:flex;flex-direction:column;gap:12px;font-size:18px}
+.foot .line{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.foot .opts{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.foot .opts{grid-template-columns:minmax(0,1fr)}}
+.foot .opt{min-height:64px;font-size:17px}
+.draw-wrap{width:min(100%,calc((100vh - 385px)*2));margin:0 auto}
+.dtools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center}
+.dtools .sw{width:50px;height:50px}
+.dtools .seg button{min-height:48px;padding-inline:16px;font-size:16px}
+.rule{font-family:var(--display);font-size:clamp(24px,3vw,36px);font-weight:700;color:var(--coral);line-height:1.15}
+.secret{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;min-width:320px;justify-content:center}
+.words{columns:4 180px;column-gap:24px;font-size:16px;margin:0;padding-left:2.4em}
+.words li{break-inside:avoid;padding:4px 0}
+@media (max-width:600px){.teambar{gap:6px}.team{padding:6px 10px;font-size:14px}.team b{font-size:24px}.tb-mid{min-width:64px}.secret{min-width:0;width:100%}}
+
+.mn-rule{justify-content:space-between;width:100%}
+.mn-rule::after{content:"Kapalı";font-size:13px;font-weight:500;opacity:.7}
+.mn-rule[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mn-rule[aria-pressed="true"]::after{content:"Uygulandı"}
+
 /* Pasaport */
 .pass{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px;align-items:start}
 @media (max-width:860px){.pass{grid-template-columns:minmax(0,1fr)}}
@@ -475,6 +516,39 @@ input[type=range]{width:100%;accent-color:var(--cobalt)}
   </div>
 </section>
 
+<!-- MİNYATÜR -->
+<section data-view="minyatur" hidden>
+  <div class="room-head">
+    <div><div class="eyebrow">Geleneksel Türk sanatları · Minyatür</div><h2>Minyatür Sahnesi</h2>
+    <p>Bu saray bahçesi önce Batı resmi gibi çizilmiş. Nakkaşın üç kuralını tek tek uygula, sahnenin minyatüre dönüşmesini izle.</p></div>
+  </div>
+  <div class="room">
+    <div>
+      <div class="stage-wrap"><canvas class="stage" id="mnCv" width="900" height="600" aria-label="Saray bahçesi sahnesi"></canvas></div>
+      <p id="mnLive" style="margin-top:12px;font-size:17px"></p>
+    </div>
+    <div class="side">
+      <div class="panel" id="mnRules">
+        <h3>Nakkaşın üç kuralı</h3>
+        <button class="btn big mn-rule" data-r="bird" aria-pressed="false">Kuş bakışı</button>
+        <button class="btn big mn-rule" data-r="flat" aria-pressed="false">Perspektif yok</button>
+        <button class="btn big mn-rule" data-r="hero" aria-pressed="false">Kahraman büyük</button>
+        <p class="sub">Bir kişiye dokun: kahraman o olsun. Kişileri sürükleyerek yerlerini değiştirebilirsin.</p>
+        <button class="btn accent" id="mnSave" style="align-self:flex-start">Galeriye as</button>
+      </div>
+      <div class="panel">
+        <h3>Minyatür defteri</h3>
+        <ul class="facts">
+          <li><b>Kuş bakışı:</b> Mekân yukarıdan görülür, böylece hiçbir şey öndekinin arkasında kaybolmaz. İnsanlar ise yandan çizilir.</li>
+          <li><b>Perspektif yok:</b> Uzaktakiler küçülmez, sayfanın üstüne yerleştirilir. Kaçış noktası ve gölge yoktur.</li>
+          <li><b>Kahraman büyük:</b> Boyu uzaklık değil, önem belirler. Padişah ya da kahraman diğerlerinden büyük çizilir.</li>
+          <li>Minyatür ustasına <b>nakkaş</b>, çalıştığı atölyeye <b>nakkaşhane</b> denir.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- PERSPEKTİF -->
 <section data-view="perspektif" hidden>
   <div class="room-head">
@@ -543,6 +617,31 @@ input[type=range]{width:100%;accent-color:var(--cobalt)}
   </div>
 </section>
 
+<!-- SAHTE ESER AVI -->
+<section data-view="sahte" hidden>
+  <div class="room-head" id="sahteHead">
+    <div><div class="eyebrow">Takım oyunu · Sanat akımları</div><h2>Sahte Eser Avı</h2>
+    <p>İki tablo aynı görünüyor, ama birinde akımın kuralını bozan bir ayrıntı var. Sahteyi bul, sonra neden sahte olduğunu açıkla.</p></div>
+  </div>
+  <div class="board" id="sahteBox"></div>
+</section>
+
+<!-- ÇİZ VE TAHMİN ET -->
+<section data-view="ciz" hidden>
+  <div class="room-head" id="cizHead">
+    <div><div class="eyebrow">Takım oyunu · Çizgi, biçim, sadeleştirme</div><h2>Çiz ve Tahmin Et</h2>
+    <p>Gizli kelimeyi çiz, takımın bilsin. Ama her turda elinde tek bir çizim kuralı var: yalnızca üçgen, yalnızca nokta, tek çizgi…</p></div>
+  </div>
+  <div class="board" id="cizBox"></div>
+</section>
+
+<!-- KELİME KARTLARI -->
+<section data-view="kartlar" hidden>
+  <div class="room-head"><div><div class="eyebrow">Öğretmen için</div><h2>Kelime kartları</h2>
+  <p>Tahtada görünen kart numarasını buradan bul ve kelimeyi çizecek öğrenciye göster. Bu sayfayı tahtada değil, kendi telefonunda aç.</p></div></div>
+  <div class="panel"><ol class="words" id="words"></ol></div>
+</section>
+
 <!-- PASAPORT -->
 <section data-view="pasaport" hidden>
   <div class="room-head">
@@ -601,9 +700,12 @@ const STAMPS=[
   {id:"denge_asim",ab:"AD",name:"Asimetrik Denge",desc:"Farklı öğelerle dengede duran bir kompozisyon kur."},
   {id:"denge_uc",ab:"ÜK",name:"Üçler Kuralı",desc:"Vurgu öğesini üçler kuralı noktasına yerleştir."},
   {id:"cini",ab:"ÇN",name:"Çini Nakkaşı",desc:"En az 4 eksenli simetriyle 25 dokunuşluk desen yap."},
+  {id:"minyatur",ab:"NK",name:"Nakkaş",desc:"Minyatürün üç kuralını birlikte uygula."},
   {id:"persp",ab:"PR",name:"Perspektif Mimarı",desc:"Ufkun hem altında hem üstünde kutu olan 3 kutuluk sahne kur."},
   {id:"zar_1",ab:"İZ",name:"İlk Meydan Okuma",desc:"İlham Zarı'ndan bir görevi bitir."},
   {id:"zar_3",ab:"CS",name:"Cesur Sanatçı",desc:"3 meydan okuma bitir."},
+  {id:"sahte_5",ab:"EE",name:"Eser Eksperi",desc:"Sahte Eser Avı'nda 5 sahte ayrıntı yakala."},
+  {id:"ciz_5",ab:"ÇT",name:"Kurallı Çizer",desc:"Çiz ve Tahmin Et'te 5 kelimeyi anlat."},
   {id:"galeri",ab:"GL",name:"Sergi Açılışı",desc:"Galerine ilk eserini as."}
 ];
 function toast(html,ms=2600){const t=document.createElement("div");t.className="toast";t.innerHTML=html;$("#toasts").appendChild(t);setTimeout(()=>t.remove(),ms)}
@@ -615,12 +717,15 @@ function addToGallery(cv,title){const t=document.createElement("canvas");const s
 
 /* ---------- Odalar ve yönlendirme ---------- */
 const ROOMS=[
+  {id:"sahte",name:"Sahte Eser Avı",desc:"İki tablodan sahte olanı bul, nedenini açıkla.",kz:"Takım oyunu · akıllı tahta",art:"linear-gradient(32deg,transparent 47%,#111 47% 51%,transparent 51%) 100% 0/50% 100% no-repeat,linear-gradient(90deg,#111 0 6px,transparent 6px) 0 0/25% 100%,linear-gradient(#111 0 6px,transparent 6px) 0 0/100% 48px,linear-gradient(90deg,#f2c714 0 25%,#f4f1e8 25% 50%,#f2c714 50% 75%,#f4f1e8 75%)"},
+  {id:"ciz",name:"Çiz ve Tahmin Et",desc:"Tek bir çizim kuralıyla kelimeyi takımına anlat.",kz:"Takım oyunu · akıllı tahta",art:"conic-gradient(from 150deg at 28% 22%,#CF3E28 60deg,transparent 0) 0 0/100% 78% no-repeat,radial-gradient(circle at 72% 50%,#1F4BB0 0 26px,transparent 27px),#fdfcf8"},
   {id:"ebru",name:"Ebru Teknesi",desc:"Suyun üstünde boya serp, biz ve tarakla desen çek.",kz:"Geleneksel sanatlar",art:"radial-gradient(circle at 30% 60%,#b3261e 0 16%,#efe6cf 16% 22%,#1d2f6f 22% 34%,transparent 34%),radial-gradient(circle at 75% 40%,#d9a21b 0 14%,#efe6cf 14% 19%,#1f7a4d 19% 30%,transparent 30%),#efe6cf"},
   {id:"renk",name:"Renk Simyası",desc:"Üç ana renkten 12 renklik çemberi damla damla keşfet.",kz:"Renk, değer, renk çemberi",art:"conic-gradient(from 0deg,#e31f22,#f37021,#f9a01b,#fcd116,#a5c63b,#2e9d48,#1a8a8a,#1f5aa6,#3f3d99,#6a2c91,#a1287e,#e31f22)"},
   {id:"dedektif",name:"Akım Dedektifi",desc:"Bilgisayarın ürettiği eserlerde akımın izlerini sür.",kz:"Sanat akımları",art:"linear-gradient(90deg,#111 0 6px,transparent 6px) 0 0/90px 100%,linear-gradient(#111 0 6px,transparent 6px) 0 0/100% 48px,linear-gradient(90deg,#d62718 0 33%,#f4f1e8 33% 66%,#1b4fa0 66%)"},
   {id:"muze",name:"Müze Gecesi",desc:"Eserlerin sorduğu 10 soruya karşı süreyle yarış.",kz:"Sanat kültürü, müzeler",art:"radial-gradient(circle at 80% 30%,#f2be4b 0 7%,transparent 8%),radial-gradient(ellipse at 50% 120%,#3a4f9a,transparent 70%),#0d1530"},
   {id:"denge",name:"Kompozisyon Terazisi",desc:"Şekillerin görsel ağırlığını tart, dengeyi kur.",kz:"Denge, vurgu, üçler kuralı",art:"radial-gradient(circle at 25% 50%,#1F4BB0 0 18%,transparent 19%),radial-gradient(circle at 72% 46%,#CF3E28 0 10%,transparent 11%),radial-gradient(circle at 86% 62%,#CF3E28 0 7%,transparent 8%),#faf8f3"},
   {id:"cini",name:"Çini Aynası",desc:"İznik paletiyle ışınsal simetride desen çiz.",kz:"Simetri, motif, çini",art:"repeating-conic-gradient(from 0deg at 50% 50%,#1f3f9a 0 15deg,#f6f3ea 15deg 30deg,#1ba3a6 30deg 45deg,#f6f3ea 45deg 60deg)"},
+  {id:"minyatur",name:"Minyatür Sahnesi",desc:"Üç kuralla bir saray bahçesini minyatüre dönüştür.",kz:"Minyatür, kuş bakışı",art:"radial-gradient(ellipse at 50% 58%,#c0392b 0 15%,transparent 16%),radial-gradient(circle at 50% 28%,#fff 0 11%,transparent 12%),radial-gradient(ellipse at 20% 75%,#1f5aa6 0 7%,transparent 8%),radial-gradient(ellipse at 80% 75%,#2e7d4a 0 7%,transparent 8%),linear-gradient(#d9b45a 0 30%,#b9cfa4 30%)"},
   {id:"perspektif",name:"Perspektif Laboratuvarı",desc:"Kaçış noktasını gezdir, kutular derinleşsin.",kz:"Tek nokta perspektif",art:"linear-gradient(#bfd8f0 0 45%,#c9b58f 45%)"},
   {id:"zar",name:"İlham Zarı",desc:"Konu, kısıt, teknik ve ilke zarlarıyla yaratıcı görevler.",kz:"Yaratıcı düşünme",art:"repeating-linear-gradient(45deg,#C98A0C 0 14px,#E9B949 14px 28px)"}
 ];
@@ -636,7 +741,7 @@ function go(view){
   if(current&&leaves[current])leaves[current]();
   $$("[data-view]").forEach(s=>s.hidden=s.dataset.view!==view);
   $$("#nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.go===view?"page":"false"));
-  current=view;
+  current=view;$(".wrap").classList.toggle("wide",view==="sahte"||view==="ciz");
   if(!inited.has(view)&&inits[view]){inited.add(view);inits[view]()}
   if(view==="pasaport")renderPassport();
   if(view==="home")renderHome();
@@ -856,7 +961,7 @@ const GEN={
     const tx=rnd(W*.55,W*.75);c.strokeStyle="#3b2412";c.lineWidth=12;c.lineCap="round";c.beginPath();c.moveTo(tx,hor+40);c.lineTo(tx-10,hor-120);c.lineTo(tx-90,hor-170);c.stroke();c.lineWidth=6;c.beginPath();c.moveTo(tx-10,hor-120);c.lineTo(tx+50,hor-180);c.stroke();
     c.fillStyle="#e9e2c3";c.strokeStyle="#b8902e";c.lineWidth=4;c.beginPath();c.moveTo(tx-90,hor-170);c.bezierCurveTo(tx-130,hor-170,tx-120,hor-110,tx-95,hor-80);c.bezierCurveTo(tx-80,hor-110,tx-60,hor-160,tx-90,hor-170);c.fill();c.stroke();
     const ax=rnd(W*.3,W*.6),ay=rnd(70,160);c.fillStyle="rgba(40,40,60,.25)";c.beginPath();c.ellipse(ax+40,hor+20,40,8,0,0,TAU);c.fill();c.fillStyle="#3f9b3a";c.beginPath();c.arc(ax,ay,38,0,TAU);c.fill();c.fillStyle="#2c6e28";c.beginPath();c.ellipse(ax+8,ay-42,14,6,-.5,0,TAU);c.fill();c.fillStyle="rgba(255,255,255,.35)";c.beginPath();c.arc(ax-12,ay-12,10,0,TAU);c.fill()},
-  minyatur(c,W,H){c.fillStyle="#1f3f8f";c.fillRect(0,0,W,H);c.strokeStyle="#d9b45a";c.lineWidth=3;c.strokeRect(14,14,W-28,H-28);c.lineWidth=1.5;c.strokeRect(24,24,W-48,H-48);
+  minyatur(c,W,H,opt={}){c.fillStyle="#1f3f8f";c.fillRect(0,0,W,H);c.strokeStyle="#d9b45a";c.lineWidth=3;c.strokeRect(14,14,W-28,H-28);c.lineWidth=1.5;c.strokeRect(24,24,W-48,H-48);
     const x0=34,y0=34,w=W-68,h=H-68;c.save();c.beginPath();c.rect(x0,y0,w,h);c.clip();c.fillStyle="#d9b45a";c.fillRect(x0,y0,w,h);
     c.strokeStyle="rgba(140,100,30,.5)";c.lineWidth=2;for(let k=0;k<5;k++){const cx=rnd(x0+40,x0+w-40),cy=rnd(y0+20,y0+90);c.beginPath();for(let t=0;t<14;t+=.2)c.lineTo(cx+Math.cos(t)*t*2.4,cy+Math.sin(t)*t*1.4);c.stroke()}
     const hills=["#c9a2c8","#9fc3a0","#e3b7a0","#b7c9e8","#d9c48a","#8fb59a"];const N=5;for(let i=0;i<N;i++){const y=y0+h*.22+i*h*.17;const col=hills[(i+rint(0,5))%hills.length];c.fillStyle=col;c.beginPath();c.moveTo(x0,y0+h);c.lineTo(x0,y+30);for(let x=x0;x<=x0+w;x+=w/6)c.quadraticCurveTo(x+w/12,y-rnd(10,40),x+w/6,y+rnd(10,30));c.lineTo(x0+w,y0+h);c.closePath();c.fill();c.strokeStyle="rgba(60,40,20,.35)";c.lineWidth=1.5;c.stroke();
@@ -864,6 +969,8 @@ const GEN={
       for(let k=0;k<rint(1,3);k++){const tx=rnd(x0+30,x0+w-30),ty=y+rnd(10,30);c.fillStyle="#244d2c";c.beginPath();c.ellipse(tx,ty-26,9,30,0,0,TAU);c.fill();c.fillStyle="#5a3a1a";c.fillRect(tx-2,ty,4,8)}
       for(let k=0;k<rint(1,3);k++){const fx=rnd(x0+40,x0+w-40),fy=y+rnd(30,60);const robe=pick(["#c0392b","#1f5aa6","#2e7d4a","#e67e22","#7d3c98"]);c.fillStyle=robe;c.beginPath();c.moveTo(fx-9,fy+20);c.lineTo(fx-6,fy);c.lineTo(fx+6,fy);c.lineTo(fx+9,fy+20);c.fill();c.fillStyle="#f1d3b3";c.beginPath();c.arc(fx,fy-5,5,0,TAU);c.fill();c.fillStyle="#fff";c.beginPath();c.ellipse(fx,fy-10,7,5,0,0,TAU);c.fill()}}
     const tx=rnd(x0+w*.55,x0+w*.8),ty=y0+h*.48;c.fillStyle="#c0392b";c.beginPath();c.moveTo(tx-40,ty+30);c.lineTo(tx,ty-15);c.lineTo(tx+40,ty+30);c.closePath();c.fill();c.fillStyle="#f6e7c1";c.fillRect(tx-10,ty+8,20,22);
+    const px=rnd(x0+w*.6,x0+w*.72),py=y0+h*.72;c.fillStyle="#f6f1e2";c.fillRect(px,py,150,92);c.strokeStyle="#1f3f8f";c.lineWidth=3;c.strokeRect(px,py,150,92);c.fillStyle="#2f86b8";c.fillRect(px+16,py+16,118,60);c.strokeRect(px+16,py+16,118,60);
+    const hx=rnd(x0+w*.2,x0+w*.45),hy=y0+h*.88,robe=pick(["#c0392b","#1f5aa6","#7d3c98"]);GEN.minyatur.hero=[hx,hy];miniFig(c,hx,hy,opt.small?38:165,robe,true);
     c.restore();const bx=x0+rint(20,w-260);c.fillStyle="#f3e6c4";c.fillRect(bx,y0+10,230,58);c.strokeStyle="#8a6a2a";c.strokeRect(bx,y0+10,230,58);c.strokeStyle="#2b2b2b";c.lineWidth=2;for(let r=0;r<3;r++){c.beginPath();for(let x=bx+14;x<bx+216;x+=4)c.lineTo(x,y0+26+r*15+Math.sin(x*.4+r)*2.5);c.stroke()}}
 };
 const MOVES={
@@ -877,7 +984,7 @@ const MOVES={
   fovizm:{name:"Fovizm",years:"1905–1908",artists:"Henri Matisse, André Derain",desc:"Renkler doğadaki gibi değil, duyguya göre seçilir: ağaç mavi, tepe pembe olabilir. Adı Fransızca “les fauves” (vahşi hayvanlar) sözünden gelir.",clues:["Renkler gerçekçi değil: mavi gövde, pembe tepe.","Çok parlak, saf renkler yan yana.","Kalın konturlar ve serbest fırça."]},
   rothko:{name:"Renk Alanı Resmi",years:"1950'ler",artists:"Mark Rothko, Barnett Newman",desc:"Büyük ve kenarları yumuşak renk blokları izleyicide derin bir duygu uyandırmayı hedefler. Soyut Dışavurumculuğun sakin koludur.",clues:["Yalnızca birkaç büyük renk dikdörtgeni var.","Kenarlar bulanık, sınırlar yumuşak.","Figür yok; renk duygusu ön planda."]},
   surrealizm:{name:"Sürrealizm (Gerçeküstücülük)",years:"1924 sonrası",artists:"Salvador Dalí, René Magritte, Max Ernst",desc:"Rüyaların ve bilinçaltının mantıksız dünyasını gerçekçi bir teknikle resmeder. Dalí'nin eriyen saatleri en ünlü örnektir.",clues:["Saat eriyor: gerçekte imkânsız bir durum.","Havada duran bir nesne var.","Uçsuz bucaksız, rüya gibi ıssız bir manzara."]},
-  minyatur:{name:"Osmanlı Minyatürü",years:"15.–18. yüzyıl",artists:"Matrakçı Nasuh, Nakkaş Osman, Levnî",desc:"Kitapları süslemek için yapılan küçük resimlerdir. Batı perspektifi kullanılmaz: uzaktaki şeyler küçülmez, sayfada yukarıya yerleşir. Düz renkler, altın yaldız ve kuşbakışı görünüm vardır.",clues:["Uzaktaki figürler küçülmemiş, yukarıya yerleştirilmiş.","Altın yaldızlı gökyüzü ve sayfa çerçevesi.","Yazı için ayrılmış bir kutu var."]}
+  minyatur:{name:"Osmanlı Minyatürü",years:"15.–18. yüzyıl",artists:"Matrakçı Nasuh, Nakkaş Osman, Levnî",desc:"Kitapları süslemek için yapılan küçük resimlerdir. Mekân kuş bakışı gösterilir ve perspektif yoktur: uzaktaki şeyler küçülmez, sayfada yukarıya yerleşir. Kahraman, önemini göstermek için diğerlerinden büyük çizilir.",clues:["Uzaktaki figürler küçülmemiş, yukarıya yerleştirilmiş.","Kahraman diğer kişilerden çok daha büyük çizilmiş.","Havuz kuş bakışı, yani tam yukarıdan görünüyor."]}
 };
 inits.dedektif=()=>{
   const cv=$("#detCv"),ctx=cv.getContext("2d"),keys=Object.keys(MOVES);let cur=null,last=null,answered=false,usedHint=false,no=0;
@@ -914,6 +1021,9 @@ const QUIZ=[
   ["Ebru teknesindeki suyu koyulaştırmak için hangi bitkiden elde edilen kitre kullanılır?",["Geven","Lavanta","Kekik","Isırgan"],0,"Kitre, geven bitkisinin zamkıdır."],
   ["16. yüzyıl İznik çinilerinde kullanılan ünlü kabarık kırmızının adı nedir?",["Kiremit kırmızısı","Mercan kırmızısı","Kök kırmızısı","Lale kırmızısı"],1,"Mercan kırmızısı, İznik'in en parlak döneminin simgesidir."],
   ["El yazması kitapları süsleyen küçük boyutlu resim sanatına ne denir?",["Tezhip","Minyatür","Hat","Kat'ı"],1,"Minyatür, kitap resmidir."],
+  ["Minyatürde kahraman ya da padişah neden diğer kişilerden büyük çizilir?",["Daha yakında durduğu için","Daha önemli olduğu için","Boyu gerçekten uzun olduğu için","Sayfada boş yer kaldığı için"],1,"Minyatürde boyu uzaklık değil, önem belirler."],
+  ["Minyatürde uzaktaki kişiler nasıl gösterilir?",["Küçültülerek","Bulanık çizilerek","Sayfanın üst kısmına yerleştirilerek","Soluk renklerle"],2,"Minyatürde perspektif yoktur; uzaktakiler küçülmez, yukarıya yerleşir."],
+  ["Bir bahçenin ya da şehrin tam yukarıdan görünüyormuş gibi çizilmesine ne denir?",["Kuş bakışı","Kaçış noktası","Yakın plan","Işık-gölge"],0,"Minyatür ustaları mekânı kuş bakışı, insanları ise yandan çizer."],
   ["Kitap sayfalarını altın yaldız ve boyayla süsleme sanatına ne denir?",["Tezhip","Ebru","Çini","Kakma"],0,"Tezhip, “altınlamak” anlamına gelir."],
   ["Hat sanatı nedir?",["Ahşap oyma sanatı","Güzel yazı sanatı","Kumaş boyama sanatı","Taş işleme sanatı"],1,"Hat, harflerin estetik kurallarla yazılmasıdır."],
   ["Şehirleri kuşbakışı gösteren minyatürleriyle tanınan, aynı zamanda matematikçi olan Osmanlı sanatçısı kimdir?",["Levnî","Nakkaş Osman","Matrakçı Nasuh","Mimar Sinan"],2,"Matrakçı Nasuh'un topografik minyatürleri benzersizdir."],
@@ -1040,6 +1150,49 @@ inits.cini=()=>{
   $("#cnSample").onclick=sample;sample();guides();
 };
 
+/* ---------- Minyatür Sahnesi ---------- */
+// (x,y) ayak noktası, h boy
+function miniFig(c,x,y,h,robe,hero){const k=h/100;c.save();c.translate(x,y);c.scale(k,k);c.lineJoin="round";c.strokeStyle="rgba(50,30,15,.75)";c.lineWidth=2;
+  c.fillStyle=robe;c.beginPath();c.moveTo(-24,0);c.quadraticCurveTo(-17,-40,-14,-66);c.lineTo(14,-66);c.quadraticCurveTo(17,-40,24,0);c.closePath();c.fill();c.stroke();
+  c.fillStyle="#e2bd55";c.fillRect(-16,-46,32,6);if(hero){for(let i=0;i<7;i++){c.beginPath();c.arc(-14+(i%3)*14,-32+Math.floor(i/3)*12,2.6,0,TAU);c.fill()}c.fillRect(-2,-66,4,66)}
+  c.fillStyle="#f1d3b3";c.beginPath();c.arc(0,-74,10,0,TAU);c.fill();c.stroke();c.fillStyle="#3b2412";c.fillRect(-5,-76,2.4,2.4);c.fillRect(3,-76,2.4,2.4);
+  c.fillStyle="#fff";c.beginPath();c.ellipse(0,-88,15,11,0,0,TAU);c.fill();c.stroke();c.fillStyle=hero?"#c0392b":robe;c.beginPath();c.ellipse(0,-97,5,5,0,0,TAU);c.fill();
+  if(hero){c.strokeStyle="#1d1d24";c.lineWidth=2.5;c.beginPath();c.moveTo(5,-96);c.quadraticCurveTo(10,-112,17,-110);c.stroke()}c.restore()}
+inits.minyatur=()=>{
+  const cv=$("#mnCv"),c=cv.getContext("2d"),W=cv.width,H=cv.height,L=(a,b,t)=>a+(b-a)*t;
+  const on={bird:false,flat:false,hero:false},p={bird:0,flat:0,hero:0};let dirty=true,drag=null;
+  const men=[[.5,.62,"#c0392b"],[.2,.2,"#1f5aa6"],[.8,.18,"#2e7d4a"],[.14,.55,"#e08a2c"],[.86,.52,"#7d3c98"],[.3,.88,"#13808a"],[.68,.9,"#b0506e"]].map(([u,v,col])=>({u,v,col}));let hero=men[0];
+  const trees=[[.04,.3],[.96,.34],[.05,.82],[.95,.8],[.42,.99],[.57,.99]];
+  const S0=1/(1+2.6);
+  const persp=v=>1/(1+2.6*v);
+  function scale(v){return L(persp(v),.74,p.flat)}
+  function proj(u,v){const top=L(270,125,p.bird),t=L((persp(v)-S0)/(1-S0),1-v,p.flat);return[W/2+(u-.5)*W*L(1.05*persp(v),.88,p.flat),L(top,H-45,t)]}
+  const quad=(u0,v0,u1,v1,f,st)=>{c.beginPath();[[u0,v0],[u1,v0],[u1,v1],[u0,v1]].forEach(q=>c.lineTo(...proj(...q)));c.closePath();c.fillStyle=f;c.fill();if(st){c.strokeStyle=st;c.lineWidth=3;c.stroke()}};
+  const tall=m=>105*L(scale(m.v),scale(m.v)*(m===hero?1.85:.8),p.hero);
+  function draw(){const top=proj(0,1)[1]-12;
+    c.fillStyle="#9cc3e8";c.fillRect(0,0,W,H);c.globalAlpha=p.bird;c.fillStyle="#d9b45a";c.fillRect(0,0,W,H);c.globalAlpha=1;
+    c.fillStyle="#b9cfa4";c.fillRect(0,top,W,H-top);
+    quad(.09,.03,.91,.97,"#ead9b8","#8a6a42");c.strokeStyle="rgba(138,106,66,.4)";c.lineWidth=1.2;for(let i=1;i<10;i++){c.beginPath();const u=.09+.082*i,v=.03+.094*i;c.moveTo(...proj(u,.03));c.lineTo(...proj(u,.97));c.moveTo(...proj(.09,v));c.lineTo(...proj(.91,v));c.stroke()}
+    quad(.35,.14,.65,.44,"#f6f1e2","#1f3f8f");quad(.385,.18,.615,.4,"#2f86b8","#1f3f8f");
+    c.strokeStyle="#cfe9f3";c.lineWidth=2;for(let i=0;i<3;i++){const[x,y]=proj(.44+i*.06,.25+(i%2)*.07);c.beginPath();c.arc(x,y,8,Math.PI,TAU);c.stroke()}
+    [...trees.map(([u,v])=>({u,v,tree:1})),...men].sort((a,b)=>b.v-a.v).forEach(o=>{const[x,y]=proj(o.u,o.v),s=scale(o.v);
+      if(o.tree){c.fillStyle="#6b4a2a";c.fillRect(x-4*s,y-22*s,8*s,22*s);c.fillStyle="#24552f";c.beginPath();c.ellipse(x,y-85*s,22*s,68*s,0,0,TAU);c.fill();return}
+      const sh=1-p.flat;if(sh>.02){c.fillStyle=`rgba(40,30,20,${.28*sh})`;c.beginPath();c.ellipse(x+22*s,y,42*s,8*s,0,0,TAU);c.fill()}
+      miniFig(c,x,y,tall(o),o.col,o===hero)});
+    const a=Math.min(p.bird,p.flat,p.hero);if(a>.01){c.globalAlpha=a;c.strokeStyle="#1f3f8f";c.lineWidth=44;c.strokeRect(0,0,W,H);c.strokeStyle="#d9b45a";c.lineWidth=4;c.strokeRect(24,24,W-48,H-48);c.lineWidth=2;c.strokeRect(10,10,W-20,H-20);c.globalAlpha=1}}
+  const say={bird:["Kuş bakışı uygulandı: bahçenin ve havuzun planını yukarıdan görüyorsun, kimse kimsenin arkasında kaybolmuyor.","Kuş bakışı kalktı: zemine göz hizasından bakıyorsun, arkadakiler sıkıştı."],flat:["Perspektif kalktı: uzaktakiler küçülmüyor, yalnızca yukarıda duruyor. Gölgeler de kayboldu.","Perspektif geri geldi: uzaktaki her şey küçüldü, çizgiler ortaya doğru daralıyor."],hero:["Kahraman büyüdü: boyunu uzaklığı değil, önemi belirliyor.","Kahraman diğerleriyle aynı ölçüde: önemli kişi kalabalıkta kayboluyor."]};
+  const live=t=>{const n=Object.values(on).filter(Boolean).length;$("#mnLive").innerHTML=`<b>${n} / 3 kural.</b> ${t}${n===3?" <b>Artık bu bir minyatür!</b>":""}`};
+  live("Şu an uzaktakiler küçük, bakış göz hizasında, kahraman ise kalabalığın içinde. Bir kural seç.");
+  $("#mnRules").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;const k=b.dataset.r;on[k]=!on[k];b.setAttribute("aria-pressed",on[k]);live(say[k][on[k]?0:1]);if(on.bird&&on.flat&&on.hero)award("minyatur")});
+  const hit=(x,y)=>men.slice().sort((a,b)=>a.v-b.v).find(m=>{const[a,b]=proj(m.u,m.v),h=tall(m);return Math.abs(x-a)<Math.max(28,h*.3)&&y<b+14&&y>b-Math.max(60,h*1.1)});
+  cv.addEventListener("pointerdown",e=>{const[x,y]=cpos(cv,e),m=hit(x,y);if(!m)return;cv.setPointerCapture(e.pointerId);const[a,b]=proj(m.u,m.v);drag={m,dx:x-a,dy:y-b,x,y,id:e.pointerId,moved:false}});
+  cv.addEventListener("pointermove",e=>{if(!drag||e.pointerId!==drag.id)return;const[x,y]=cpos(cv,e);if(!drag.moved&&Math.hypot(x-drag.x,y-drag.y)<10)return;drag.moved=true;const ty=y-drag.dy;let lo=.02,hi=.97;for(let i=0;i<18;i++){const m=(lo+hi)/2;proj(0,m)[1]>ty?lo=m:hi=m}drag.m.v=lo;const x0=proj(0,lo)[0],x1=proj(1,lo)[0];drag.m.u=clamp((x-drag.dx-x0)/(x1-x0),.06,.94);dirty=true});
+  const up=e=>{if(!drag||e.pointerId!==drag.id)return;if(!drag.moved&&hero!==drag.m){hero=drag.m;dirty=true;live(on.hero?"Yeni kahramanı seçtin: şimdi en büyük o.":"Yeni kahramanı seçtin. Onu öne çıkarmak için “Kahraman büyük” kuralını uygula.")}drag=null};
+  cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+  $("#mnSave").onclick=()=>addToGallery(cv,"Minyatür");
+  ticks.minyatur=()=>{for(const k in p){const t=on[k]?1:0;if(p[k]!==t){p[k]=reduced||Math.abs(t-p[k])<.004?t:p[k]+(t-p[k])*.09;dirty=true}}if(dirty){draw();dirty=false}};
+};
+
 /* ---------- Perspektif ---------- */
 inits.perspektif=()=>{
   const cv=$("#pCv"),c=cv.getContext("2d"),W=cv.width,H=cv.height;
@@ -1101,6 +1254,129 @@ inits.zar=()=>{
   $("#zRoll").onclick=roll;
   const odd=()=>$("#zOdd").textContent=pick(ODD.filter(x=>x!==$("#zOdd").textContent));$("#zOddNext").onclick=odd;
   text();odd();resetClock();
+};
+
+/* ---------- Takım oyunları: ortak parçalar ---------- */
+const TEAMS=["Mavi Takım","Kırmızı Takım"];
+function countdown(sec,onTick,onEnd){const end=performance.now()+sec*1000;let done=false;const left=()=>Math.max(0,Math.ceil((end-performance.now())/1000));onTick(left());const id=setInterval(()=>{const l=left();onTick(l);if(!l&&!done){done=true;clearInterval(id);onEnd()}},200);return{left,stop(){done=true;clearInterval(id)}}}
+function teamBar(g,sec){const t=i=>`<div class="team t${i} ${g.turn===i?"on":""}"><span>${g.n===1?"Sınıf":TEAMS[i]}</span><b>${g.score[i]}</b></div>`;return`<div class="teambar ${g.n===1?"solo":""}">${t(0)}<div class="tb-mid"><b class="js-time">${sec??"–"}</b>Tur ${g.round} / ${g.rounds}</div>${g.n===2?t(1):""}</div>`}
+const showTime=(box,l)=>{const e=$(".js-time",box);if(e){e.textContent=l;e.classList.toggle("low",l<=10)}};
+const refreshScore=(box,g)=>$$(".team b",box).forEach((b,i)=>b.textContent=g.score[i]);
+function goFull(){const d=document.documentElement;try{const p=document.fullscreenElement?document.exitFullscreen():d.requestFullscreen();if(p)p.catch(()=>toast("Bu tarayıcı tam ekranı desteklemiyor."))}catch(e){toast("Bu tarayıcı tam ekranı desteklemiyor.")}}
+document.addEventListener("click",e=>{if(e.target.closest(".js-full"))goFull()});
+function finish(box,g,again){const[a,b]=g.score;const t=g.n===1?`Sınıf ${a} puan topladı!`:a===b?"Berabere! İki takım da kazandı.":`${TEAMS[a>b?0:1]} kazandı!`;
+  box.innerHTML=`${teamBar({...g,turn:g.n===1?0:a===b?-1:a>b?0:1})}<div class="setup"><h3>${t}</h3><p>${g.endNote}</p><div class="row"><button class="btn primary big js-again">Yeniden oyna</button><button class="btn big" data-go="home">Odalara dön</button></div></div>`;
+  $(".js-again",box).onclick=again;confetti(70)}
+
+/* ---------- Sahte Eser Avı ---------- */
+function seeded(seed,fn){const old=Math.random;let s=seed>>>0;Math.random=()=>{s=(s+0x6D2B79F5)>>>0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};try{return fn()}finally{Math.random=old}}
+// Her kural bozma: [çizim (x,y merkezli), doğru açıklama, akımın gerçek özelliği olan iki yanıltıcı, isabet yarıçapı, y aralığı]
+const FAKES={
+  mondrian:[
+    [(c,x,y)=>{c.strokeStyle="#111";c.lineWidth=11;c.beginPath();c.moveTo(x-75,y+55);c.lineTo(x+75,y-55);c.stroke()},"Eğik bir çizgi var; De Stijl yalnızca yatay ve dikey çizgi kullanır.",["Siyah çizgiler fazla kalın.","Beyaz alanlar boş bırakılmış."],95],
+    [(c,x,y)=>{c.fillStyle="#2f9e57";c.fillRect(x-55,y-42,110,84);c.strokeStyle="#111";c.lineWidth=11;c.strokeRect(x-55,y-42,110,84)},"Yeşil kullanılmış; De Stijl yalnızca ana renklerle çalışır.",["Kırmızı kullanılmış.","Dikdörtgenlerin boyları farklı."],80]],
+  puantilizm:[
+    [(c,x,y)=>{c.fillStyle="#d64550";c.beginPath();c.ellipse(x,y,52,34,0,0,TAU);c.fill()},"Düz boyanmış bir leke var; puantilizmde her alan noktalardan oluşur.",["Renkler birbirine karıştırılmamış.","Manzara konu alınmış."],72],
+    [(c,x,y)=>{c.strokeStyle="#111";c.lineWidth=7;c.lineCap="round";c.beginPath();c.moveTo(x-80,y+15);c.bezierCurveTo(x-30,y-60,x+20,y+60,x+80,y-15);c.stroke()},"Kalın bir çizgi var; puantilizmde biçimler çizgiyle değil noktalarla kurulur.",["Noktalar çok küçük.","Sıcak ve soğuk renkler yan yana."],90]],
+  pop:[
+    [(c,x,y)=>{for(let i=0;i<170;i++){const a=rnd(0,TAU),r=Math.sqrt(Math.random())*52;stroke(c,x+Math.cos(a)*r,y+Math.sin(a)*r,rnd(10,20),rnd(-.4,.4),rnd(5,8),pick(["#7f9bab","#9fb4bf","#c7a98f","#5f7f8c"]),.85)}},"Yumuşak fırça vuruşları var; Pop Art baskı gibi düz renkler kullanır.",["Aynı nesne tekrar ediyor.","Renkler çok parlak."],78]],
+  kubizm:[
+    [(c,x,y)=>{const g=c.createRadialGradient(x-16,y-18,4,x,y,48);g.addColorStop(0,"#ffd9c9");g.addColorStop(.35,"#c8402c");g.addColorStop(1,"#4d120b");c.fillStyle=g;c.beginPath();c.arc(x,y,46,0,TAU);c.fill();c.strokeStyle="#3b2412";c.lineWidth=5;c.beginPath();c.moveTo(x,y-42);c.lineTo(x+8,y-62);c.stroke()},"Tek açıdan görülen gerçekçi bir elma var; Kübizm nesneyi parçalara böler.",["Kahverengi tonlar baskın.","Resimde harfler var."],72],
+    [(c,x,y)=>{c.fillStyle="#ff2fa0";c.strokeStyle="#2a241c";c.lineWidth=2;c.beginPath();c.moveTo(x-50,y+30);c.lineTo(x-20,y-45);c.lineTo(x+52,y-18);c.lineTo(x+30,y+42);c.closePath();c.fill();c.stroke()},"Parlak pembe bir parça var; Analitik Kübizm toprak tonlarıyla çalışır.",["Parçalar üst üste binmiş.","Biçimler köşeli."],75]],
+  pollock:[
+    [(c,x,y)=>{c.fillStyle="#c0392b";c.fillRect(x-38,y-15,76,58);c.fillStyle="#6e1f16";c.beginPath();c.moveTo(x-50,y-15);c.lineTo(x,y-58);c.lineTo(x+50,y-15);c.fill();c.fillStyle="#f7e7b0";c.fillRect(x-10,y+10,20,33)},"Tanınabilir bir ev var; aksiyon resminde figür ya da nesne bulunmaz.",["Boya sıçratılmış.","Resmin belli bir merkezi yok."],75]],
+  opart:[
+    [(c,x,y)=>{const g=c.createRadialGradient(x,y,8,x,y,72);g.addColorStop(0,"rgba(140,140,150,1)");g.addColorStop(.55,"rgba(150,150,160,.95)");g.addColorStop(1,"rgba(160,160,170,0)");c.fillStyle=g;c.beginPath();c.arc(x,y,72,0,TAU);c.fill()},"Bulanık bir leke var; Op Art keskin ve düzenli desenlerle yanılsama yaratır.",["Yalnızca siyah ve beyaz kullanılmış.","Desen sürekli tekrar ediyor."],80]],
+  empresyonizm:[
+    [(c,x,y)=>{c.lineJoin="round";c.strokeStyle="#000";c.lineWidth=4;c.fillStyle="#e8202a";c.beginPath();c.moveTo(x-46,y+18);c.lineTo(x+46,y+18);c.lineTo(x+30,y+40);c.lineTo(x-30,y+40);c.closePath();c.fill();c.stroke();c.fillStyle="#fff";c.beginPath();c.moveTo(x,y+12);c.lineTo(x,y-55);c.lineTo(x+38,y+12);c.closePath();c.fill();c.stroke()},"Keskin siyah konturlu bir yelkenli var; İzlenimcilikte sınırlar fırça vuruşlarıyla erir.",["Güneşin yansıması suya düşmüş.","Fırça izleri görünüyor."],72,[380,470]]],
+  fovizm:[
+    [(c,x,y)=>{c.fillStyle="#9a9a98";[[-34,6,26],[0,-10,34],[34,6,26],[0,14,28]].forEach(([a,b,r])=>{c.beginPath();c.arc(x+a,y+b,r,0,TAU);c.fill()})},"Soluk gri bir bulut var; Fovizm saf ve parlak renkler ister.",["Ağacın gövdesi mavi.","Konturlar kalın."],78,[80,170]]],
+  rothko:[
+    [(c,x,y)=>{c.strokeStyle="#0b0b0b";c.lineWidth=7;c.fillStyle="#f4f1e8";c.beginPath();c.moveTo(x,y-46);c.lineTo(x+48,y+36);c.lineTo(x-48,y+36);c.closePath();c.fill();c.stroke()},"Keskin kenarlı bir üçgen var; Renk Alanı Resmi yumuşak kenarlı büyük bloklardan oluşur.",["Çok az renk kullanılmış.","Resimde figür yok."],72]],
+  surrealizm:[
+    [(c,x,y)=>{c.fillStyle="#fff";c.strokeStyle="#111";c.lineWidth=5;c.beginPath();c.ellipse(x,y,66,38,0,0,TAU);c.fill();c.stroke();c.beginPath();c.moveTo(x-34,y+30);c.lineTo(x-52,y+62);c.lineTo(x-8,y+37);c.fill();c.stroke();c.fillStyle="#d62718";c.font="900 32px Impact,Arial Black,sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText("BAM!",x,y+2)},"Çizgi roman balonu var; bu, Pop Art'ın dilidir.",["Saat eriyor.","Elma havada duruyor."],80,[90,260]]],
+  minyatur:[
+    [(c,x,y)=>{c.fillStyle="rgba(40,30,20,.45)";c.beginPath();c.moveTo(x-10,y+40);c.lineTo(x+95,y+52);c.lineTo(x+60,y+20);c.fill();[["#e9d8b0",[[-45,-20],[25,-20],[50,-42],[-5,-42]]],["#8a6b42",[[25,-20],[50,-42],[50,12],[25,40]]],["#c49a5e",[[-45,-20],[25,-20],[25,40],[-45,40]]]].forEach(([f,p])=>{c.fillStyle=f;c.beginPath();p.forEach(q=>c.lineTo(x+q[0],y+q[1]));c.closePath();c.fill();c.strokeStyle="#3b2a18";c.lineWidth=2;c.stroke()})},"Derinliği ve gölgesi olan bir kutu var; minyatürde Batı perspektifi ve gölge kullanılmaz.",["Uzaktaki kişiler yukarıya yerleştirilmiş.","Gökyüzü altın yaldızlı."],85,[270,440]],
+    [null,"Kahraman diğerleriyle aynı boyda; minyatürde önemli kişi daha büyük çizilir.",["Havuz yukarıdan görünüyor.","Uzaktaki kişiler küçülmemiş."],85,[0,0],{small:true}],
+    [(c,x,y)=>{for(let i=0;i<5;i++){const s=1-i*.18,a=x-75+i*38,b=y+45-i*20;c.fillStyle="#5a3a1a";c.fillRect(a-3*s,b-12*s,6*s,12*s);c.fillStyle="#173d20";c.beginPath();c.ellipse(a,b-46*s,13*s,38*s,0,0,TAU);c.fill()}},"Ağaçlar uzaklaştıkça küçülüyor; minyatürde perspektif yoktur.",["Kahraman diğerlerinden büyük.","Havuz yukarıdan görünüyor."],100,[270,400]]]
+};
+inits.sahte=()=>{
+  const box=$("#sahteBox"),head=$("#sahteHead"),ROUNDS=8,SEC=45;let g,timer,deck=[],teams=2;
+  leaves.sahte=()=>{timer&&timer.stop();intro()};
+  function intro(){head.hidden=false;box.innerHTML=`<div class="setup"><h3>Hangisi sahte?</h3><ol><li>Sırası gelen takımdan biri tahtaya gelir, takımı yardım eder.</li><li>${SEC} saniye içinde sahte ayrıntıya dokunur. Üç hakkı var. <b>10 puan</b></li><li>Takım neden sahte olduğunu seçer. <b>10 puan</b></li></ol><div class="seg js-n" role="group" aria-label="Oyuncu"><button data-n="2" aria-pressed="${teams===2}">İki takım</button><button data-n="1" aria-pressed="${teams===1}">Tüm sınıf birlikte</button></div><div class="row"><button class="btn primary big js-start">Oyunu başlat</button><button class="btn big js-full">Tam ekran</button></div></div>`;
+    segment($(".js-n",box),b=>teams=+b.dataset.n);$(".js-start",box).onclick=start}
+  function start(){g={n:teams,turn:0,score:[0,0],round:0,rounds:ROUNDS,found:0};deck=shuffle(Object.keys(FAKES)).slice(0,ROUNDS);next()}
+  function next(){if(g.round>=ROUNDS){g.endNote=`${ROUNDS} sahteden ${g.found} tanesi yakalandı. Hangi akımın sahtesini bulmak en zordu? Sınıfça konuşun.`;finish(box,g,start);return}
+    head.hidden=true;g.turn=g.n===2?g.round%2:0;g.round++;const key=deck[g.round-1],M=MOVES[key],[draw,why,wrong,R,yr=[140,420],opt]=pick(FAKES[key]);
+    let fx=rnd(170,630),fy=rnd(...yr);const side=rint(0,1),seed=rint(1,1e9);let tries=3,open=true;
+    box.innerHTML=`${teamBar(g,SEC)}<div class="pair">${[0,1].map(i=>`<div class="frame"><div class="frame-in"><canvas width="800" height="560" data-i="${i}" aria-label="${i?"Sağdaki":"Soldaki"} tablo"></canvas></div></div>`).join("")}</div><div class="foot js-foot"><div class="line"><span><b>${M.name}</b>: Kuralı bozan ayrıntıya dokun.</span><span class="chip js-tries">3 hak</span></div></div>`;
+    const cvs=$$("canvas",box);
+    cvs.forEach((cv,i)=>{const c=cv.getContext("2d");c.save();seeded(seed,()=>GEN[key](c,800,560,i===side?opt:undefined));c.restore();if(i===side){if(opt){const[a,b]=GEN[key].hero;fx=a;fy=b-35}else{c.save();draw(c,fx,fy);c.restore()}}cv.addEventListener("pointerdown",e=>{if(open)tap(cv,i,...cpos(cv,e))})});
+    timer=countdown(SEC,l=>showTime(box,l),()=>ask(false,"Süre doldu."));
+    function tap(cv,i,x,y){if(i===side&&Math.hypot(x-fx,y-fy)<=R+18){ask(true);return}
+      const c=cv.getContext("2d");c.save();c.lineCap="round";[["#fff",13],["#CF3E28",7]].forEach(([s,w])=>{c.strokeStyle=s;c.lineWidth=w;c.beginPath();c.moveTo(x-16,y-16);c.lineTo(x+16,y+16);c.moveTo(x+16,y-16);c.lineTo(x-16,y+16);c.stroke()});c.restore();
+      tries--;$(".js-tries",box).textContent=tries+" hak";if(!tries)ask(false,"Haklar bitti.")}
+    function ask(hit,msg){open=false;timer.stop();const c=cvs[side].getContext("2d");c.save();[["#111",15],["#F2BE4B",8]].forEach(([s,w])=>{c.strokeStyle=s;c.lineWidth=w;c.beginPath();c.arc(fx,fy,R+12,0,TAU);c.stroke()});c.restore();
+      if(hit){g.score[g.turn]+=10;g.found++;refreshScore(box,g);addXP(5);if(bump("sahte")>=5)award("sahte_5")}
+      $(".js-foot",box).innerHTML=`<div class="line"><span><b>${hit?"Yakaladın! +10":msg+" Sahte ayrıntı işaretlendi."}</b> Peki bu eser neden sahte?</span></div><div class="opts">${shuffle([why,...wrong]).map(w=>`<button class="opt">${w}</button>`).join("")}</div><div class="line js-after" hidden><span class="js-exp" style="flex:1;min-width:240px"></span><button class="btn primary big js-next">${g.round<ROUNDS?"Sonraki eser":"Sonucu gör"}</button></div>`;
+      const opts=$$(".opt",box);opts.forEach(b=>b.onclick=()=>{const ok=b.textContent===why;opts.forEach(o=>{o.disabled=true;if(o.textContent===why)o.classList.add("right")});if(ok){g.score[g.turn]+=10;refreshScore(box,g)}else b.classList.add("wrong");
+        $(".js-exp",box).innerHTML=`<b>${ok?"Doğru! +10":"Bu, akımın gerçek bir özelliği."}</b> ${M.desc}`;$(".js-after",box).hidden=false;$(".js-next",box).onclick=next})}
+  }
+  intro();
+};
+
+/* ---------- Çiz ve Tahmin Et ---------- */
+const WORDS=["kedi","balık","kaplumbağa","kelebek","yılan","baykuş","fil","salyangoz","penguen","ahtapot","ev","cami","köprü","deniz feneri","kale","okul","çadır","rüzgâr değirmeni","ağaç","çiçek","dağ","güneş","yağmur","kardan adam","gökkuşağı","yanardağ","ada","yıldızlı gece","bisiklet","gemi","uçak","tren","araba","roket","sıcak hava balonu","şemsiye","gözlük","saat","anahtar","gitar","kitap","ampul","çaydanlık","sandalye","makas","uçurtma","dondurma","pizza","elma","karpuz","simit","robot","taç","lale","fırça","palet","heykel","çerçeve","vazo","müze"];
+const RULES=[
+  {k:"ucgen",n:"Yalnızca üçgenle çiz",how:"Parmağını sürükle: üçgen büyür. Yukarı doğru çekersen ters döner.",learn:"Karmaşık biçimleri üçgenlere bölmek, biçimi sadeleştirmenin en hızlı yoludur."},
+  {k:"daire",n:"Yalnızca daireyle çiz",how:"Parmağını sürükle: daire ya da elips büyür.",learn:"Ressamlar figür çizmeye çoğu zaman daire ve elipslerle, yani ana kütleyle başlar."},
+  {k:"kare",n:"Yalnızca dikdörtgenle çiz",how:"Parmağını sürükle: dikdörtgen büyür.",learn:"Geometrik biçimlerle çizmek, nesnenin oranını görmeyi öğretir."},
+  {k:"nokta",n:"Yalnızca noktayla çiz",how:"Dokun ya da sürükle: arka arkaya noktalar bırakır.",learn:"Göz, yan yana duran noktaları birleştirip biçim olarak görür. Puantilizm de buna dayanır."},
+  {k:"duz",n:"Yalnızca düz çizgiyle çiz",how:"Sürükle ve bırak: iki nokta arasında düz çizgi oluşur.",learn:"Düz çizgiler sertlik ve düzen hissi verir. Aynı nesne eğri çizgiyle bambaşka görünürdü."},
+  {k:"tek",n:"Elini kaldırmadan tek çizgiyle çiz",how:"Tek hakkın var: parmağını kaldırınca çizim biter. Geri alıp yeniden deneyebilirsin.",learn:"Tek çizgiyle çizim, elden çok gözü eğitir. Picasso'nun ünlü tek çizgi hayvanları vardır."},
+  {k:"ayna",n:"Aynalı çiz: iki yarısı aynı",how:"Bir tarafa çiz, öbür tarafa kendiliğinden yansır.",learn:"Bu, simetrik dengedir. Simetri resme düzen ve durgunluk katar."}
+];
+inits.kartlar=()=>{$("#words").innerHTML=WORDS.map(w=>`<li>${w}</li>`).join("")};
+inits.ciz=()=>{
+  const box=$("#cizBox"),head=$("#cizHead"),ROUNDS=6;let g,timer,teams=2,sec=90,words=[],rules=[],word,rule;
+  leaves.ciz=()=>{timer&&timer.stop();intro()};
+  function intro(){head.hidden=false;box.innerHTML=`<div class="setup"><h3>Kuralla çiz, takımın bilsin</h3><ol><li>Çizecek öğrenci tahtaya gelir ve gizli kelimeyi öğrenir.</li><li>O turun kuralıyla çizer; konuşmak, harf ve rakam çizmek yasak.</li><li>Takımı bilirse <b>10 puan</b> ve kalan her 10 saniye için <b>1 puan</b> daha alır.</li></ol><div class="seg js-n" role="group" aria-label="Oyuncu"><button data-n="2" aria-pressed="${teams===2}">İki takım</button><button data-n="1" aria-pressed="${teams===1}">Tüm sınıf birlikte</button></div><div class="seg js-s" role="group" aria-label="Tur süresi">${[60,90,120].map(s=>`<button data-s="${s}" aria-pressed="${s===sec}">${s} saniye</button>`).join("")}</div><div class="row"><button class="btn primary big js-start">Oyunu başlat</button><button class="btn big js-full">Tam ekran</button></div></div>`;
+    segment($(".js-n",box),b=>teams=+b.dataset.n);segment($(".js-s",box),b=>sec=+b.dataset.s);$(".js-start",box).onclick=start}
+  function start(){g={n:teams,turn:0,score:[0,0],round:0,rounds:ROUNDS,found:0};rules=shuffle(RULES);next()}
+  const draw1=()=>{if(!words.length)words=shuffle(WORDS);word=words.pop()};
+  function next(){if(g.round>=ROUNDS){g.endNote=`${ROUNDS} kelimeden ${g.found} tanesi bilindi. Hangi kuralla çizmek en zordu, hangisi en ilginç sonucu verdi?`;finish(box,g,start);return}
+    head.hidden=true;g.turn=g.n===2?g.round%2:0;rule=rules[g.round];g.round++;draw1();secret()}
+  function secret(){box.innerHTML=`${teamBar(g,sec)}<div class="setup"><p>${g.n===2?`Sıra <b>${TEAMS[g.turn]}da</b>. `:""}Bu turun kuralı:</p><div class="rule">${rule.n}</div><p>${rule.how}</p><p><b>Kelimeyi gizlice öğren:</b> Sınıf gözlerini kapatsın, sonra düğmeye basılı tut. Ya da öğretmen telefonundan <b>${WORDS.indexOf(word)+1} numaralı karta</b> baksın: <span style="overflow-wrap:anywhere">hakanatas.github.io/hayal-atolyesi/#kartlar</span></p><div class="row"><button class="btn big secret js-peek">Kelimeyi gör (basılı tut)</button><button class="btn big js-other">Başka kelime</button></div><div class="row"><button class="btn primary big js-go">Çizmeye başla</button></div></div>`;
+    const p=$(".js-peek",box),txt=p.textContent,show=e=>{e.preventDefault();p.textContent=word},hide=()=>p.textContent=txt;
+    p.addEventListener("pointerdown",show);["pointerup","pointercancel","pointerleave","blur","keyup"].forEach(t=>p.addEventListener(t,hide));p.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter")show(e)});p.addEventListener("contextmenu",e=>e.preventDefault());
+    $(".js-other",box).onclick=()=>{draw1();secret()};$(".js-go",box).onclick=play}
+  function play(){
+    const COLS=[["Siyah","#1d1d24"],["Kırmızı","#CF3E28"],["Sarı","#E3A21A"],["Yeşil","#2e7d4a"],["Mavi","#1F4BB0"],["Kahverengi","#7a4a2a"]];
+    const shape=["ucgen","daire","kare"].includes(rule.k);let col=COLS[0][1],w=10,fill=false,ops=[],cur=null,pid=null;
+    box.innerHTML=`${teamBar(g,sec)}<div class="draw-wrap"><div class="stage-wrap"><canvas class="stage" width="1280" height="640" aria-label="Çizim tahtası"></canvas></div></div><div class="foot js-foot"><div class="dtools"><b style="color:var(--coral)">${rule.n}</b><div class="swatches js-col">${COLS.map(([n,h],i)=>`<button class="sw" style="background:${h}" aria-label="${n}" aria-pressed="${!i}" data-c="${h}"></button>`).join("")}</div>${shape?`<div class="seg js-fill" role="group" aria-label="Dolgu"><button data-f="0" aria-pressed="true">Çizgi</button><button data-f="1" aria-pressed="false">Dolu</button></div>`:`<div class="seg js-w" role="group" aria-label="Kalınlık">${[["İnce",5],["Orta",10],["Kalın",22]].map(([n,v])=>`<button data-w="${v}" aria-pressed="${v===10}">${n}</button>`).join("")}</div>`}<button class="btn big js-undo">Geri al</button></div><div class="dtools"><button class="btn accent big js-ok">Bildiler!</button><button class="btn big js-pass">Turu bitir</button></div></div>`;
+    const cv=$("canvas",box),c=cv.getContext("2d"),W=cv.width,H=cv.height;
+    segment($(".js-col",box),b=>col=b.dataset.c);if(shape)segment($(".js-fill",box),b=>fill=b.dataset.f==="1");else segment($(".js-w",box),b=>w=+b.dataset.w);
+    function one(o){c.strokeStyle=c.fillStyle=o.col;c.lineWidth=o.w;c.lineCap=c.lineJoin="round";const P=o.pts,[x0,y0]=P[0],[x1,y1]=P[P.length-1];c.beginPath();
+      if(o.k==="nokta"){P.forEach(([x,y])=>{c.moveTo(x,y);c.arc(x,y,o.w*.75,0,TAU)});c.fill();return}
+      if(o.k==="ucgen"){c.moveTo((x0+x1)/2,y0);c.lineTo(x1,y1);c.lineTo(x0,y1);c.closePath()}
+      else if(o.k==="daire")c.ellipse((x0+x1)/2,(y0+y1)/2,Math.abs(x1-x0)/2,Math.abs(y1-y0)/2,0,0,TAU);
+      else if(o.k==="kare")c.rect(x0,y0,x1-x0,y1-y0);
+      else if(o.k==="duz"){c.moveTo(x0,y0);c.lineTo(x1,y1)}
+      else (o.k==="ayna"?[p=>p[0],p=>W-p[0]]:[p=>p[0]]).forEach(f=>{c.moveTo(f(P[0]),P[0][1]);P.forEach(p=>c.lineTo(f(p)+.01,p[1]))});
+      o.fill?c.fill():c.stroke()}
+    function render(){c.fillStyle="#fdfcf8";c.fillRect(0,0,W,H);if(rule.k==="ayna"){c.save();c.setLineDash([8,12]);c.strokeStyle="rgba(40,50,80,.25)";c.lineWidth=2;c.beginPath();c.moveTo(W/2,0);c.lineTo(W/2,H);c.stroke();c.restore()}ops.forEach(one);if(cur)one(cur)}
+    cv.addEventListener("pointerdown",e=>{if(pid!==null)return;if(rule.k==="tek"&&ops.length){toast("Tek çizgi hakkını kullandın. Yeniden denemek için geri al.");return}pid=e.pointerId;cv.setPointerCapture(pid);cur={k:rule.k,col,w:shape?8:w,fill,pts:[cpos(cv,e)]};render()});
+    cv.addEventListener("pointermove",e=>{if(!cur||e.pointerId!==pid)return;const p=cpos(cv,e),l=cur.pts[cur.pts.length-1],d=Math.hypot(p[0]-l[0],p[1]-l[1]);if(shape||rule.k==="duz")cur.pts[1]=p;else if(d>=(rule.k==="nokta"?cur.w*2.6:3))cur.pts.push(p);else return;render()});
+    const up=e=>{if(!cur||e.pointerId!==pid)return;const P=cur.pts,l=P[P.length-1];if(!(shape||rule.k==="duz"||rule.k==="tek")||Math.hypot(l[0]-P[0][0],l[1]-P[0][1])>8||P.length>4)ops.push(cur);cur=null;pid=null;render()};
+    cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+    $(".js-undo",box).onclick=()=>{ops.pop();render()};
+    timer=countdown(sec,l=>showTime(box,l),()=>end(false,"Süre doldu."));
+    $(".js-ok",box).onclick=()=>end(true);$(".js-pass",box).onclick=()=>end(false,"Bu sefer olmadı.");
+    function end(ok,msg){const l=timer.left();timer.stop();cv.style.pointerEvents="none";cur=null;render();let pts=0;if(ok){pts=10+Math.floor(l/10);g.score[g.turn]+=pts;g.found++;refreshScore(box,g);addXP(5);confetti(30);if(bump("ciz")>=5)award("ciz_5")}
+      $(".js-foot",box).innerHTML=`<div class="line"><span style="flex:1;min-width:240px"><b>${ok?`Bravo! +${pts}`:msg}</b> Kelime: <b style="color:var(--coral)">${word}</b>. ${rule.learn}</span><button class="btn big js-hang">Galeriye as</button><button class="btn primary big js-next">${g.round<ROUNDS?"Sonraki tur":"Sonucu gör"}</button></div>`;
+      $(".js-hang",box).onclick=e=>{e.currentTarget.disabled=true;addToGallery(cv,"Çizim: "+word)};$(".js-next",box).onclick=next}
+    render()}
+  intro();
 };
 
 /* ---------- Pasaport ---------- */
